@@ -1,2 +1,2 @@
 Welcome to the neuronet wiki!
-[Test](../lib/neuronet.rb)
+[Test](../blob/master/lib/neuronet.rb)
