@@ -1,2 +1,4 @@
-Welcome to the neuronet wiki!
-[Test](../blob/master/lib/neuronet.rb)
+# Neuronet wiki
+
+* [MORE](MORE.md)
+* [TODO](TODO.md)
