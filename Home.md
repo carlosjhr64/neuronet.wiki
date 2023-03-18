@@ -27,13 +27,24 @@ and makes the algebra less cluttered.
 ⎡x = 1 / 1+⎤-x
    = ⎤x / ⎤x+1
    = ⎤x / 1+⎤x
-# Identity:
+# Equivalences:
 1-⎡x = 1 - ⎤x / 1+⎤x
      = ⎤x+1-⎤x / 1+⎤x
      = 1 / 1+⎤x
      = ⎡-x
 ⎡-x = 1-⎡x
 ⎡x  = 1-⎡-x
+# Derivative:
+𝓓x⎡x = 𝓓x 1/(1+⎤-x)
+     = 1/(1+⎤-x)² * -𝓓x⎤-x
+     = 1/(1+⎤-x)² * ⎤-x
+     = ⎤-x/(1+⎤-x)² 
+     = ⎤-x/(1+⎤-x) * 1/(1+⎤-x)
+     = ⎤-x/(1+⎤-x) * ⎡x
+     = 1/(⎤x+1) * ⎡x
+     = 1/(1+⎤x) * ⎡x
+     = ⎡-x * ⎡x
+     = (1-⎡x) * ⎡x
 ```
 ## Unsquash:
 ```
