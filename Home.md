@@ -1,9 +1,7 @@
 # Neuronet wiki
 
 Here's a quick review of the math.
-Please note that I'm using `ruby` for highlighting.
-Also, please allow the terse notation as the algebra gets gnarly.
-
+Please allow the terse notation as the algebra gets gnarly.
 Operator precedence is as in
 [ruby](https://ruby-doc.org/core-2.6.2/doc/syntax/precedence_rdoc.html):
 
@@ -21,7 +19,7 @@ The above spacing rule reduces the amount of symbols needed to show structure
 and makes the algebra less cluttered.
 
 ## Squash:
-```ruby
+```
 # Please let:
 ⎤x = Math.exp(x)
 # Define the squash function:
@@ -38,7 +36,7 @@ and makes the algebra less cluttered.
 ⎡x  = 1-⎡-x
 ```
 ## Unsquash:
-```ruby
+```
 # Please let:
 ⎣x = Math.log(x)
 # Recall that Log and Exp are inverses:
