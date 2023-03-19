@@ -34,7 +34,7 @@ I find the above rules works just find for me.
 Just be aware of these rules.
 Nonetheless, I start and end with the explicit notation.
 
-## Squash:
+## Squash
 ```
 # Please let:
 ⎤x := Math.exp(x)
@@ -66,7 +66,7 @@ Nonetheless, I start and end with the explicit notation.
      = 1-⎡x ⎡x
      = (1-⎡x)*⎡x
 ```
-## Unsquash:
+## Unsquash
 ```
 # Please let:
 ⎣x := Math.log(x)
@@ -91,14 +91,14 @@ Nonetheless, I start and end with the explicit notation.
     = x - ⎣ ⎤x+1 + ⎣ ⎤x+1
     = x
 ```
-## Activation:
+## Activation
 ```
 # The activation of the m-th Neuron:
 aₘ := ⎡(b+∑(wₘₙ*aₙ))
     = ⎡(b + wₙaₙ)
 ⎦aₘ = b + wₙaₙ
 ```
-## Mirroring:
+## Mirroring
 ```
 # The bias and weight of a neuron that roughly mirrors the value of another:
 𝖛 := -1,0,1
