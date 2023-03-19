@@ -98,3 +98,14 @@ aₘ := ⎡(b+∑(wₘₙ*aₙ))
     = ⎡(b + wₙaₙ)
 ⎦aₘ = b + wₙaₙ
 ```
+## Mirroring:
+```
+# The bias and weight of neuron that roughly mirrors another:
+𝖆 := -1,0,1
+𝖆 := ⎡(𝖇 + 𝖜*𝖆)
+# Find the bias:
+0 = ⎡(𝖇 + 𝖜*0)
+0 = ⎡𝖇
+𝖇 = ⎦0
+𝖇 = ½
+```
