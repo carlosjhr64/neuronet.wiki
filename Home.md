@@ -18,10 +18,17 @@ But I add spacing to create groups:
 The above spacing rule reduces the amount of symbols needed to show structure
 and makes the algebra less cluttered.
 
-The product, `*`, can be implied:
+The product, `*`, may be implied:
 
 * a*b = a b = ab
 * (a+b)*(c+d) = a+b c+d
+
+Definitions are set by `:=` and consequent equivalences by `=`.
+
+I may use Einstein notation.
+And once indices are shown, they may be temporarily dropped:
+
+* ∑(wₙ*aₙ) = wₙaₙ = wa = aw = aₙwₙ
 
 I find the above rules works just find for me.
 Just be aware of these rules.
@@ -30,9 +37,9 @@ Nonetheless, I start and end with the explicit notation.
 ## Squash:
 ```
 # Please let:
-⎤x = Math.exp(x)
+⎤x := Math.exp(x)
 # Define the squash function:
-⎡x = 1 / (1 + Math.exp(-x))
+⎡x := 1 / (1 + Math.exp(-x))
 ⎡x = 1/(1+⎤-x)
    = 1 / 1+⎤-x
    = ⎤x / ⎤x+1
@@ -62,11 +69,11 @@ Nonetheless, I start and end with the explicit notation.
 ## Unsquash:
 ```
 # Please let:
-⎣x = Math.log(x)
+⎣x := Math.log(x)
 # Recall that Log and Exp are inverses:
 ⎣⎤x = x
 # Define the unsquash function:
-⎦x = Math.log(x / (1 - x))
+⎦x := Math.log(x / (1 - x))
 ⎦x = ⎣ x/(1-x)
 # Show that unsquash is the inverse of squash:
 ⎦⎡x = ⎦ ⎡x
@@ -83,4 +90,11 @@ Nonetheless, I start and end with the explicit notation.
     = x - ⎣ ⎤x+1 - (-⎣ ⎤x+1)
     = x - ⎣ ⎤x+1 + ⎣ ⎤x+1
     = x
+```
+## Activation:
+```
+# The activation of the m-th Neuron:
+aₘ := ⎡(b+∑(wₘₙ*aₙ))
+    = ⎡(b + wₙaₙ)
+⎦aₘ = b + wₙaₙ
 ```
