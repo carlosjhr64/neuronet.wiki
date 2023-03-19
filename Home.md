@@ -28,7 +28,7 @@ Definitions are set by `:=` and consequent equivalences by `=`.
 I may use Einstein notation.
 And once indices are shown, they may be temporarily dropped:
 
-* ∑(wₙ*aₙ) = wₙaₙ = wa = aw = aₙwₙ
+* ∑(wₙ*aₙ) = wₙaⁿ = wa = aw = aⁿwₙ
 
 I find the above rules works just find for me.
 Just be aware of these rules.
@@ -131,4 +131,23 @@ aₘ := ⎡(b+∑(wₘₙ*aₙ))
 1 = 𝖜⎡1 - ½𝖜
 1 = 𝖜(⎡1 - ½)
 𝖜 = 1 / (⎡1 - ½) # OK
+```
+## Propagation of errors
+
+The following is most applicable to a simple Perceptron:
+```
+# Value is the unsquashed activation:
+vₘ := ⎦aₘ
+# Error in ouput from errors in bias and weights:
+vₘ+𝛦ₘ := (b+𝜀ₘ) + ∑((wₘₙ+𝜀ₙ) * aₙ)
+v+𝛦 = b+𝜀 + (w+𝜀)ₙaⁿ
+𝛦 = b+𝜀 + (w+𝜀)ₙaⁿ - v
+𝛦 = b + 𝜀 + wₙaⁿ + 𝜀ₙaⁿ - v
+𝛦 = 𝜀 + 𝜀ₙaⁿ + b + wₙaⁿ - v
+𝛦 = 𝜀 + 𝜀ₙaⁿ + v - v
+𝛦ₘ = 𝜀ₘ + 𝜀ₙaⁿ
+# Assume equipartition of errors:
+∀ₙ{ 𝜀ₙ = 𝜀 }
+𝛦ₘ = 𝜀 + 𝜀∑aₙ
+𝛦ₘ = 𝜀(1 + ∑aₙ)
 ```
