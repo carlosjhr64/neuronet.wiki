@@ -100,12 +100,35 @@ aₘ := ⎡(b+∑(wₘₙ*aₙ))
 ```
 ## Mirroring:
 ```
-# The bias and weight of neuron that roughly mirrors another:
-𝖆 := -1,0,1
+# The bias and weight of a neuron that roughly mirrors the value of another:
+𝖛 := -1,0,1
+𝖛 := ⎦𝖆
 𝖆 := ⎡(𝖇 + 𝖜*𝖆)
-# Find the bias:
-0 = ⎡(𝖇 + 𝖜*0)
-0 = ⎡𝖇
-𝖇 = ⎦0
-𝖇 = ½
+# Notice that:
+𝖆 = ⎡𝖛
+⎡0 = ½
+# Find the bias and weight:
+𝖛 = ⎦⎡(𝖇 + 𝖜*𝖆)
+𝖛 = ⎦⎡(𝖇 + 𝖜*⎡𝖛)
+𝖛 = 𝖇 + 𝖜⎡𝖛
+# Set the value to zero:
+0 = 𝖇 + 𝖜⎡0
+𝖇 = -𝖜⎡0
+𝖇 = -½𝖜
+𝖜 = -2𝖇
+# Set the value to one and substitute the bias:
+1 = 𝖇 + 𝖜⎡1
+1 = -½𝖜 + 𝖜⎡1
+1 = 𝖜(⎡1 - ½)
+𝖜 = 1 / (⎡1 - ½)
+𝖇 = ½ / (½ - ⎡1)
+# Verify this works when value is negative one:
+-1 = 𝖇 + 𝖜⎡-1
+-1 = -½𝖜 + 𝖜⎡-1
+-1 = -½𝖜 + 𝖜(1-⎡1)
+-1 = -½𝖜 + 𝖜 - 𝖜⎡1
+-1 = ½𝖜 - 𝖜⎡1
+1 = 𝖜⎡1 - ½𝖜
+1 = 𝖜(⎡1 - ½)
+𝖜 = 1 / (⎡1 - ½) # OK
 ```
