@@ -18,17 +18,29 @@ But I add spacing to create groups:
 The above spacing rule reduces the amount of symbols needed to show structure
 and makes the algebra less cluttered.
 
+The product, `*`, can be implied:
+
+* a*b = a b = ab
+* (a+b)*(c+d) = a+b c+d
+
+I find the above rules works just find for me.
+Just be aware of these rules.
+Nonetheless, I start and end with the explicit notation.
+
 ## Squash:
 ```
 # Please let:
 ⎤x = Math.exp(x)
 # Define the squash function:
 ⎡x = 1 / (1 + Math.exp(-x))
-⎡x = 1 / 1+⎤-x
+⎡x = 1/(1+⎤-x)
+   = 1 / 1+⎤-x
    = ⎤x / ⎤x+1
    = ⎤x / 1+⎤x
+   = ⎤x/(1+⎤x)
 # Equivalences:
-1-⎡x = 1 - ⎤x / 1+⎤x
+1-⎡x = 1 - ⎤x/(1+⎤x)
+     = 1 - ⎤x / 1+⎤x
      = ⎤x+1-⎤x / 1+⎤x
      = 1 / 1+⎤x
      = ⎡-x
@@ -36,15 +48,16 @@ and makes the algebra less cluttered.
 ⎡x  = 1-⎡-x
 # Derivative:
 𝓓x⎡x = 𝓓x 1/(1+⎤-x)
-     = 1/(1+⎤-x)² * -𝓓x⎤-x
-     = 1/(1+⎤-x)² * ⎤-x
+     = 1/(1+⎤-x)² -𝓓x⎤-x
+     = 1/(1+⎤-x)² ⎤-x
      = ⎤-x/(1+⎤-x)² 
-     = ⎤-x/(1+⎤-x) * 1/(1+⎤-x)
-     = ⎤-x/(1+⎤-x) * ⎡x
-     = 1/(⎤x+1) * ⎡x
-     = 1/(1+⎤x) * ⎡x
-     = ⎡-x * ⎡x
-     = (1-⎡x) * ⎡x
+     = ⎤-x/(1+⎤-x) 1/(1+⎤-x)
+     = ⎤-x/(1+⎤-x) ⎡x
+     = 1/(⎤x+1) ⎡x
+     = 1/(1+⎤x) ⎡x
+     = ⎡-x ⎡x
+     = 1-⎡x ⎡x
+     = (1-⎡x)*⎡x
 ```
 ## Unsquash:
 ```
