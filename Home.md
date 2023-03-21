@@ -222,6 +222,6 @@ and
 0 < 𝐚 < 1
 0 < a(1-a) < 0.25 = ¼
 # So there's an upper bound for 𝐞ₕ:
-𝐞ₕ < 𝛆ₕ(𝛍ₕ + ¼𝐰ᵢ𝛍ⁱ)
-𝐞ₕ < 𝛆ₕ * (𝛍ₕ + (¼ * ∑ᵢ(𝐰ₕᵢ * 𝛍ᵢ)))
+|𝐞ₕ| < 𝛆ₕ(𝛍ₕ + ¼|𝐰ᵢ|𝛍ⁱ) # Weight may be negative, so need absolute value.
+|𝐞ₕ| < 𝛆ₕ * (𝛍ₕ + (¼ * ∑ᵢ(|𝐰ₕᵢ| * 𝛍ᵢ)))
 ```
