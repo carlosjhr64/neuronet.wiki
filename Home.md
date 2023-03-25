@@ -15,17 +15,17 @@ Operator precedence is as in
 
 But I add spacing to create groups:
 
-* a + b/c + d = a + (b/c) + d
-* a+b / c+d = (a+b) / (c+d)
+* 𝑎 + 𝑏/𝑐 + 𝑑 = 𝑎 + (𝑏/𝑐) + 𝑑
+* 𝑎+𝑏 / 𝑐+𝑑 = (𝑎+𝑏) / (𝑐+𝑑)
 
 The above spacing rule reduces the amount of symbols needed to show structure
 and makes the algebra less cluttered.
 
 The product, `*`, may be implied:
 
-* a*b = a b = ab
-* (a+b)*(c+d) = a+b c+d
-* x² = xx = x*x
+* 𝑎*𝑏 = 𝑎 𝑏 = 𝑎𝑏
+* (𝑎+𝑏)*(𝑐+𝑑) = 𝑎+𝑏 𝑐+𝑑
+* 𝑥² = 𝑥𝑥 = 𝑥*𝑥
 
 Definitions are set by `:=` and consequent equivalences by `=`.
 
@@ -44,78 +44,79 @@ Referencing Wikipedia's
 and
 [Unicode subscripts and superscripts:](https://en.wikipedia.org/wiki/Unicode_subscripts_and_superscripts)
 
-* Small(a..z): variables
-* Bold italic capital(𝑨..𝒁): multi-indexed variables, matrices.
+* Italic small(𝑎..𝑧): scalar variables
 * Bold italic small(𝒂..𝒛): single-indexed variables, vectors.
-* Double struck small(𝕒..𝕫): finite ordered sets
-* Bold Fraktur small(𝖆..𝖟): derived constant parameters
+* Bold italic capital(𝑨..𝒁): multi-indexed variables, matrices.
+* Bold script capital(𝓐..𝓩): operators, like 𝓓𝑥.
+* Double struck small(𝕒..𝕫): finite ordered sets.
+* Bold Fraktur small(𝖆..𝖟): derived constant parameters.
 
 ## Squash
 ```
 # Please let:https://en.wikipedia.org/wiki/Unicode_subscripts_and_superscripts
-⎤(x) := Math.exp(x)
+⎤(𝑥) := Math.exp(𝑥)
 # Define the squash function:
-⎡(x) := 1 / (1 + Math.exp(-x))
-⎡(x) = 1 / (1 + ⎤(-x))
-⎡x = 1 / 1+⎤-x
-   = ⎤x / ⎤x+1
-⎡x = ⎤x / 1+⎤x
-⎡(x) = ⎤(x) / (1 + ⎤(x)) # Alternate definition of squash
-# Equivalence 1-⎡x:
-1 - ⎡(x) = 1 - (⎤(x) / (1 + ⎤(x)))
-1-⎡x = 1 - ⎤x / 1+⎤x
-     = ⎤x+1-⎤x / 1+⎤x
-     = 1 / 1+⎤x
-1-⎡x = ⎡-x
-1 - ⎡(x) = ⎡(-x)
-# Equivalence ⎡-x:
-⎡(-x) = 1 - ⎡(x)
-⎡-x = 1-⎡x
-# Equivalence⎡x:
-⎡(x) = 1 - ⎡(-x)
-⎡x = 1-⎡-x
+⎡(𝑥) := 1 / (1 + Math.exp(-𝑥))
+⎡(𝑥) = 1 / (1 + ⎤(-𝑥))
+⎡𝑥 = 1 / 1+⎤-𝑥
+   = ⎤𝑥 / ⎤𝑥+1
+⎡𝑥 = ⎤𝑥 / 1+⎤𝑥
+⎡(𝑥) = ⎤(𝑥) / (1 + ⎤(𝑥)) # Alternate definition of squash
+# Equivalence 1-⎡𝑥:
+1 - ⎡(𝑥) = 1 - (⎤(𝑥) / (1 + ⎤(𝑥)))
+1-⎡𝑥 = 1 - ⎤𝑥 / 1+⎤𝑥
+     = ⎤𝑥+1-⎤𝑥 / 1+⎤𝑥
+     = 1 / 1+⎤𝑥
+1-⎡𝑥 = ⎡-𝑥
+1 - ⎡(𝑥) = ⎡(-𝑥)
+# Equivalence ⎡-𝑥:
+⎡(-𝑥) = 1 - ⎡(𝑥)
+⎡-𝑥 = 1-⎡𝑥
+# Equivalence⎡𝑥:
+⎡(𝑥) = 1 - ⎡(-𝑥)
+⎡𝑥 = 1-⎡-𝑥
 # Derivative:
-𝓓x(⎡(x)) = 𝓓x(1 / (1 + ⎤(-x)))
-𝓓x⎡x = 𝓓x(1 / 1+⎤-x)
-     = 1/(1+⎤-x)² -𝓓x⎤-x
-     = 1/(1+⎤-x)² ⎤-x
-     = ⎤-x/(1+⎤-x)² 
-     = ⎤-x/(1+⎤-x) 1/(1+⎤-x)
-     = ⎤-x/(1+⎤-x) ⎡x
-     = 1/(⎤x+1) ⎡x
-     = 1/(1+⎤x) ⎡x
-     = ⎡-x ⎡x
-𝓓x⎡x = 1-⎡x ⎡x
-𝓓x(⎡(x)) = (1 - ⎡(x)) * ⎡(x)
+𝓓𝑥(⎡(𝑥)) = 𝓓𝑥(1 / (1 + ⎤(-𝑥)))
+𝓓𝑥⎡𝑥 = 𝓓𝑥(1 / 1+⎤-𝑥)
+     = 1/(1+⎤-𝑥)² -𝓓𝑥⎤-𝑥
+     = 1/(1+⎤-𝑥)² ⎤-𝑥
+     = ⎤-𝑥/(1+⎤-𝑥)² 
+     = ⎤-𝑥/(1+⎤-𝑥) 1/(1+⎤-𝑥)
+     = ⎤-𝑥/(1+⎤-𝑥) ⎡𝑥
+     = 1/(⎤𝑥+1) ⎡𝑥
+     = 1/(1+⎤𝑥) ⎡𝑥
+     = ⎡-𝑥 ⎡𝑥
+𝓓𝑥⎡𝑥 = 1-⎡𝑥 ⎡𝑥
+𝓓𝑥(⎡(𝑥)) = (1 - ⎡(𝑥)) * ⎡(𝑥)
 ```
 ## Unsquash
 ```
 # Please let:
-⎣(x) := Math.log(x)
+⎣(𝑥) := Math.log(𝑥)
 # Recall that Log and Exp are inverses:
-⎣(⎤(x)) = x
-⎣⎤x = x
+⎣(⎤(𝑥)) = 𝑥
+⎣⎤𝑥 = 𝑥
 # Define the unsquash function:
-⎦(x) := Math.log(x / (1 - x))
-⎦(x) = ⎣(x / (1 - x))
-⎦x = ⎣ x/(1-x)
+⎦(𝑥) := Math.log(𝑥 / (1 - 𝑥))
+⎦(𝑥) = ⎣(𝑥 / (1 - 𝑥))
+⎦𝑥 = ⎣ 𝑥/(1-𝑥)
 # Show that unsquash is the inverse of squash:
-⎦(⎡(x)) = ⎦(⎡(x))
-⎦⎡x = ⎦ ⎡x
-    = ⎣ ⎡x/(1-⎡x)   # by definition of unsquash, it's the log of...
-    = ⎣⎡x - ⎣ 1-⎡x
-    = ⎣ ⎤x/(⎤x+1) - ⎣ 1-⎡x   # by alternate definition of squash.
-    = ⎣⎤x - ⎣ ⎤x+1 - ⎣ 1-⎡x
-    = x - ⎣ ⎤x+1 - ⎣ 1-⎡x
-    = x - ⎣ ⎤x+1 - ⎣ 1-⎤x/(⎤x+1)
-    = x - ⎣ ⎤x+1 - ⎣ (⎤x+1-⎤x)/(⎤x+1)
-    = x - ⎣ ⎤x+1 - ⎣ 1/(⎤x+1)
-    = x - ⎣ ⎤x+1 - (⎣1 - ⎣ ⎤x+1)
-    = x - ⎣ ⎤x+1 - (0 - ⎣ ⎤x+1)
-    = x - ⎣ ⎤x+1 - (-⎣ ⎤x+1)
-    = x - ⎣ ⎤x+1 + ⎣ ⎤x+1
-⎦⎡x = x
-⎦(⎡(x)) = x
+⎦(⎡(𝑥)) = ⎦(⎡(𝑥))
+⎦⎡𝑥 = ⎦ ⎡𝑥
+    = ⎣ ⎡𝑥/(1-⎡𝑥)   # by definition of unsquash, it's the log of...
+    = ⎣⎡𝑥 - ⎣ 1-⎡𝑥
+    = ⎣ ⎤𝑥/(⎤𝑥+1) - ⎣ 1-⎡𝑥   # by alternate definition of squash.
+    = ⎣⎤𝑥 - ⎣ ⎤𝑥+1 - ⎣ 1-⎡𝑥
+    = 𝑥 - ⎣ ⎤𝑥+1 - ⎣ 1-⎡𝑥
+    = 𝑥 - ⎣ ⎤𝑥+1 - ⎣ 1-⎤𝑥/(⎤𝑥+1)
+    = 𝑥 - ⎣ ⎤𝑥+1 - ⎣ (⎤𝑥+1-⎤𝑥)/(⎤𝑥+1)
+    = 𝑥 - ⎣ ⎤𝑥+1 - ⎣ 1/(⎤𝑥+1)
+    = 𝑥 - ⎣ ⎤𝑥+1 - (⎣1 - ⎣ ⎤𝑥+1)
+    = 𝑥 - ⎣ ⎤𝑥+1 - (0 - ⎣ ⎤𝑥+1)
+    = 𝑥 - ⎣ ⎤𝑥+1 - (-⎣ ⎤𝑥+1)
+    = 𝑥 - ⎣ ⎤𝑥+1 + ⎣ ⎤𝑥+1
+⎦⎡𝑥 = 𝑥
+⎦(⎡(𝑥)) = 𝑥
 ```
 ## Activation
 ```
