@@ -51,9 +51,29 @@ and
 * Double struck small(𝕒..𝕫): finite ordered sets.
 * Bold Fraktur small(𝖆..𝖟): derived constant parameters.
 
+## Next level unary postfix operator
+
+Consider a value in a collection of `𝒂` in level h dependent on values in
+collection of `𝒂` in level i:
+
+* `𝒂ₕ := 𝑾ₕⁱ𝒂ᵢ`
+
+The index `ₕ` enumerates values of `𝒂` in level h, whereas `ᵢ` enumerates
+values of `𝒂` in level i.  The levels are labeled alphabetically:
+
+* `{...,ₕ,ᵢ,ⱼ,ₖ,ₗ,ₘ,ₙ,ₒ,ₚ,...}`
+
+I'll want to express the relation between levels without specifying the level.
+Given the above, please allow:
+
+* `𝒂 = 𝑾 𝒂'`
+
+The next level operator will be a shorthand convenience used in between
+explicit "given" and "concluding" expressions.
+
 ## Squash
 ```
-# Please let:https://en.wikipedia.org/wiki/Unicode_subscripts_and_superscripts
+# Please let
 ⎤(𝑥) := Math.exp(𝑥)
 # Define the squash function:
 ⎡(𝑥) := 1 / (1 + Math.exp(-𝑥))
