@@ -142,13 +142,19 @@ explicit "given" and "concluding" expressions.
 ⎦⎡𝑥 = 𝑥
 ⎦(⎡(𝑥)) = 𝑥
 ```
-## Activation
+## Activation and value of a neuron
 ```
 # The activation of the h-th Neuron(in level h connecting to level i):
 𝒂ₕ := ⎡(𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ))
    = ⎡ 𝒃ₕ+𝑾ⁱ𝒂ᵢ
+𝒂 = ⎡ 𝒃+𝑾𝒂'
+⎦𝒂 = 𝒃+𝑾𝒂'
 ⎦𝒂ₕ = 𝒃ₕ+𝑾ⁱ𝒂ᵢ
 ⎦(𝒂ₕ) = 𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ)
+# The value of the h-th Neuron is the unsquashed activation:
+𝒗ₕ = ⎦(𝒂ₕ)
+   = 𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ)
+𝒗 = 𝒃 + 𝑾 𝒂'
 ```
 ## Mirroring
 ```
