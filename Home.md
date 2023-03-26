@@ -75,7 +75,7 @@ explicit "given" and "concluding" expressions.
 
 ## Squash
 ```
-# Please let
+# Please let:
 ⎤(𝑥) := Math.exp(𝑥)
 # Define the squash function:
 ⎡(𝑥) := 1 / (1 + Math.exp(-𝑥))
@@ -110,6 +110,7 @@ explicit "given" and "concluding" expressions.
      = ⎡-𝑥 ⎡𝑥
 𝓓𝑥⎡𝑥 = 1-⎡𝑥 ⎡𝑥
 𝓓𝑥(⎡(𝑥)) = (1 - ⎡(𝑥)) * ⎡(𝑥)
+# The derivation of squash function:
 𝓓⎡(𝑥) := (1 - ⎡(𝑥)) * ⎡(𝑥)
 ```
 ## Unsquash
