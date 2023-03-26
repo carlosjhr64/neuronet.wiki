@@ -56,7 +56,7 @@ and
 Consider a value in a collection of `𝒂` in level h dependent on values in
 collection of `𝒂` in level i:
 
-* `𝒂ₕ := 𝑾ₕⁱ𝒂ᵢ`
+* `𝒂ₕ := ⎡(𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ))`
 
 The index `ₕ` enumerates values of `𝒂` in level h, whereas `ᵢ` enumerates
 values of `𝒂` in level i.  The levels are labeled alphabetically:
@@ -66,7 +66,9 @@ values of `𝒂` in level i.  The levels are labeled alphabetically:
 I'll want to express the relation between levels without specifying the level.
 Given the above, please allow:
 
-* `𝒂 = 𝑾 𝒂'`
+* `𝒂 = ⎡(𝒃 + 𝑾 𝒂')`
+* `𝒂 = ⎡ 𝒃+𝑾(𝒂')`
+* `𝒂 = ⎡ 𝒃+𝑾𝒂'`
 
 The next level operator will be a shorthand convenience used in between
 explicit "given" and "concluding" expressions.
