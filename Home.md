@@ -84,17 +84,17 @@ explicit "given" and "concluding" expressions.
    = ⎤𝑥 / ⎤𝑥+1
 ⎡𝑥 = ⎤𝑥 / 1+⎤𝑥
 ⎡(𝑥) = ⎤(𝑥) / (1 + ⎤(𝑥)) # Alternate definition of squash
-# Equivalence 1-⎡𝑥:
+# Equivalence 1-⎡𝑥 = ⎡-𝑥
 1 - ⎡(𝑥) = 1 - (⎤(𝑥) / (1 + ⎤(𝑥)))
 1-⎡𝑥 = 1 - ⎤𝑥 / 1+⎤𝑥
      = ⎤𝑥+1-⎤𝑥 / 1+⎤𝑥
      = 1 / 1+⎤𝑥
 1-⎡𝑥 = ⎡-𝑥
 1 - ⎡(𝑥) = ⎡(-𝑥)
-# Equivalence ⎡-𝑥:
+# Equivalence ⎡-𝑥 = 1-⎡𝑥
 ⎡(-𝑥) = 1 - ⎡(𝑥)
 ⎡-𝑥 = 1-⎡𝑥
-# Equivalence⎡𝑥:
+# Equivalence ⎡𝑥 = 1-⎡-𝑥
 ⎡(𝑥) = 1 - ⎡(-𝑥)
 ⎡𝑥 = 1-⎡-𝑥
 # Derivative:
@@ -110,6 +110,7 @@ explicit "given" and "concluding" expressions.
      = ⎡-𝑥 ⎡𝑥
 𝓓𝑥⎡𝑥 = 1-⎡𝑥 ⎡𝑥
 𝓓𝑥(⎡(𝑥)) = (1 - ⎡(𝑥)) * ⎡(𝑥)
+𝓓⎡(𝑥) := (1 - ⎡(𝑥)) * ⎡(𝑥)
 ```
 ## Unsquash
 ```
