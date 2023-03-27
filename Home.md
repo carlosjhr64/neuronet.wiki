@@ -218,7 +218,7 @@ explicit "given" and "concluding" expressions.
    = 𝜀 + 𝜀∑𝒂ᵢ
    = 𝜀(1 + ∑𝒂ᵢ)
 𝒆ₕ = 𝜀 * (1 + ∑ᵢ(𝒂ᵢ))
-# *** Equipartioned error level one! ***
+# *** Equipartioned error level one ***
 # Solve for 𝜀:
 𝜀 = 𝒆ₕ / 1+∑𝒂ᵢ
 𝜀 = 𝒆ₕ / (1 + ∑ᵢ(𝒂ᵢ))
@@ -237,8 +237,8 @@ explicit "given" and "concluding" expressions.
     ~ 𝒂 + 𝒆(1-𝒂)𝒂
 𝒂ₕ + 𝜹ₕ ~ 𝒂ₕ + (𝒆ₕ * (1-𝒂ₕ) * 𝒂ₕ)
 𝜹ₕ ~ 𝒆ₕ * (1 - 𝒂ₕ) * 𝒂ₕ
-𝜹 ~ 𝒆(1-𝒂)*𝒂
-𝜹 ~ 𝜀𝝁(1-𝒂)*𝒂
+𝜹 ~ 𝒆(1-𝒂)𝒂
+𝜹 ~ 𝜀𝝁(1-𝒂)𝒂
 𝜹ₕ ~ 𝜀 * 𝝁ₕ * (1 - 𝒂ₕ) * 𝒂ₕ
 # Assume 𝜀²~0
 𝜀² ~ 0
@@ -253,26 +253,46 @@ explicit "given" and "concluding" expressions.
 ```
 # Error in ouput value from errors in bias and weights and activation:
 𝒗ₕ + 𝒆ₕ := (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * (𝒂ᵢ + 𝜹ᵢ))
-𝒗+𝒆 = 𝒃+𝜺 + ∑(𝑾+𝜺)(𝒂+𝜹)
-    = 𝒃+𝜺 + ∑(𝑾𝒂+𝑾𝜹 + 𝜺𝒂+𝜺𝜹)
-    = 𝒃+𝜺 + ∑(𝑾𝒂+𝑾𝜹 + 𝜺𝒂+𝜺²𝝁(1-𝒂ₕ)𝒂ₕ)
-# 𝜺² is vanishingly small...
-𝒗+𝒆 ~ 𝒃+𝜺 + ∑(𝑾𝒂+𝑾𝜹 + 𝜺𝒂)
-    ~ 𝒃+𝑾ⁱ𝒂ᵢ + 𝜺+𝑾ⁱ𝜹ᵢ+𝜺ⁱ𝒂ᵢ
-    ~ 𝒗 + 𝜺+𝑾ⁱ𝜹ᵢ+𝜺ⁱ𝒂ᵢ
-𝒆 ~ 𝜺+𝑾ⁱ𝜹ᵢ+𝜺ⁱ𝒂ᵢ
-𝒆ₕ ~ 𝜺ₕ + 𝑾ⁱ𝜹ᵢ + 𝜺ⁱ𝒂ᵢ𝜀
-   ~ 𝜺ₕ + 𝜺ⁱ𝒂ᵢ + 𝑾ⁱ𝜹ᵢ
-   ~ 𝜀(1+∑𝒂ᵢ) + 𝑾ⁱ𝜹ᵢ # ∀ᵢ{ 𝜺ᵢ = 𝜀 }
-   ~ 𝜀𝝁ₕ + 𝑾ⁱ𝜹ᵢ
-   ~ 𝜀𝝁ₕ + 𝜀𝑾ⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ
-   ~ 𝜀(𝝁ₕ + 𝑾ⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ)
+𝒗+𝒆 = 𝒃+𝜺 + (𝑾+𝜺')(𝒂'+𝜹')
+    = 𝒃 + 𝜀 + 𝑾𝒂' + 𝑾𝜹' + 𝜺'𝒂' + 𝜺'𝜹'
+    ~ 𝒃 + 𝜀 + 𝑾𝒂' + 𝑾𝜹' + 𝜺'𝒂' # 𝜀𝜹 vanishes
+    ~ 𝒃 + 𝑾𝒂' + 𝑾𝜹' + 𝜀 + 𝜺'𝒂'
+    ~ 𝒗 + 𝑾𝜹' + 𝜀 + 𝜺'𝒂'
+𝒆 ~ 𝑾𝜹' + 𝜀 + 𝜺'𝒂'
+𝒆 ~ 𝑾𝜹' + 𝜀(1+∑𝒂')
+𝒆 ~ 𝑾𝜹' + 𝜀𝝁
+𝒆 ~ 𝜀𝝁 + 𝑾𝜹' # Same as level one with an extra +𝑾𝜹'
+# Recall 𝜹 ~ 𝒆(1-𝒂)𝒂:
+𝒆 ~ 𝜀𝝁 + 𝑾 𝜀𝝁'(1-𝒂')𝒂'
+𝒆 ~ 𝜀(𝝁 + 𝑾 𝝁'(1-𝒂')𝒂')
+𝒆ₕ ~ 𝜀(𝝁ₕ + 𝑾ₕⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ)
+𝒆ₕ ~ 𝜀 * (𝝁ₕ + ∑ᵢ(𝑾ₕᵢ * 𝝁ᵢ * (1 - 𝒂ᵢ) * 𝒂ᵢ))
+# *** Equipartioned error level two ***
+# Solve for 𝜀:
+𝜀 = 𝒆ₕ / (𝝁ₕ + ∑ᵢ(𝑾ₕᵢ * 𝝁ᵢ * (1 - 𝒂ᵢ) * 𝒂ᵢ))
+𝜀 = 𝒆 /(𝝁 + 𝑾 𝝁'(1-𝒂')𝒂')
+# With kappa:
+𝜿ₕ := ∑ᵢ(𝑾ₕᵢ * 𝝁ᵢ * (1 - 𝒂ᵢ) * 𝒂ᵢ)
+𝜀 = 𝒆 / 𝝁+𝜿
+𝜀ₕ = 𝒆ₕ / (𝝁ₕ + 𝜿ₕ)
 # Notice that:
 0 < 𝒂 < 1
 0 < a(1-a) < 0.25 = ¼
 # So there's an upper bound for 𝒆ₕ:
-|𝒆ₕ| < 𝜀(𝝁ₕ + ¼|𝑾ⁱ|𝝁ᵢ) # Weight may be negative, so need absolute value.
-|𝒆ₕ| < 𝜀 * (𝝁ₕ + (¼ * ∑ᵢ(|𝑾ₕᵢ| * 𝝁ᵢ)))
+|𝒆ₕ| < |𝜀 * (𝝁ₕ + ∑ᵢ(𝑾ₕᵢ * 𝝁ᵢ * ¼))|
+|𝒆| < |𝜀(𝝁 + ¼𝑾 𝝁')|
+# Consider case when weights are set to one:
+|𝒆| <~ |𝜀(𝝁 + ¼∑𝝁')|
+# Consider case when activations are ½ and large enumeration N:
+𝝁 = 1+∑𝒂'
+𝖚 = 1+N*½ ~ ½N
+𝒆 ~ 𝜀(𝖚+¼𝖚N)
+  ~ 𝜀(½N + ¼*½N*N)
+  ~ ½𝜀(N + ¼N*N)
+  ~ ½𝜀(N + ¼N²)
+# Very large N?
+𝒆 ~ 𝜀N²/8
+𝜀 ~ 8𝒆 / N²
 ```
 ## Explicit propagation of errors level 2
 ```
