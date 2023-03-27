@@ -229,6 +229,10 @@ explicit "given" and "concluding" expressions.
 𝜀 = 𝒆/𝝁
 𝒆 = 𝜀𝝁
 𝒆ₕ = 𝜀 * 𝝁ₕ
+# As an estimate, set 𝒂~½ and the length of ∑ᵢ at N:
+𝜀 ~ 𝒆 / (1 + ½N)
+# Or very roughly:
+𝜀 ~ 2𝒆/N
 # Activation error
 𝒂ₕ + 𝜹ₕ = ⎡(𝒗ₕ + 𝒆ₕ)
 𝒂+𝜹 = ⎡ 𝒗+𝒆
