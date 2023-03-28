@@ -74,7 +74,7 @@ The next level operator will be a shorthand convenience used in between
 explicit "given" and "concluding" expressions.
 
 ## Squash
-```
+```korekto
 # Please let:
 ⎤(𝑥) := Math.exp(𝑥)
 # Define the squash function:
@@ -114,7 +114,7 @@ explicit "given" and "concluding" expressions.
 𝓓⎡(𝑥) := (1 - ⎡(𝑥)) * ⎡(𝑥)
 ```
 ## Unsquash
-```
+```korekto
 # Please let:
 ⎣(𝑥) := Math.log(𝑥)
 # Recall that Log and Exp are inverses:
@@ -143,7 +143,7 @@ explicit "given" and "concluding" expressions.
 ⎦(⎡(𝑥)) = 𝑥
 ```
 ## Activation and value of a neuron
-```
+```korekto
 # The activation of the h-th Neuron(in level h connecting to level i):
 𝒂ₕ := ⎡(𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ))
    = ⎡ 𝒃ₕ+𝑾ⁱ𝒂ᵢ
@@ -157,7 +157,7 @@ explicit "given" and "concluding" expressions.
 𝒗 = 𝒃 + 𝑾 𝒂'
 ```
 ## Mirroring
-```
+```korekto
 # The bias and weight of a neuron that roughly mirrors the value of another:
 𝕧 := {-1, 0, 1}
 𝕒 := ⎡(𝖇 + (𝖜 * 𝕒)) = ⎡ 𝖇+𝖜*𝕒
@@ -197,7 +197,7 @@ explicit "given" and "concluding" expressions.
 𝖜 = 1 / (⎡(1) - ½) # OK
 ```
 ## Propagation of errors level 1(Perceptron)
-```
+```korekto
 # Value is the unsquashed activation:
 𝒗ₕ := ⎦(𝒂ₕ)
 𝒗 = ⎦𝒂
@@ -254,7 +254,7 @@ explicit "given" and "concluding" expressions.
 𝜀 * 𝜹ₕ ~ 0
 ```
 ## Propagation of errors level 2
-```
+```korekto
 # Error in ouput value from errors in bias and weights and activation:
 𝒗ₕ + 𝒆ₕ := (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * (𝒂ᵢ + 𝜹ᵢ))
 𝒗+𝒆 = 𝒃+𝜺 + (𝑾+𝜺')(𝒂'+𝜹')
@@ -299,7 +299,7 @@ explicit "given" and "concluding" expressions.
 𝜀 ~ 8𝒆 / N²
 ```
 ## Explicit propagation of errors level 2
-```
+```korekto
 𝒗ₕ := 𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ)
 𝒗ₕ + 𝒆ₕ := (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * (𝒂ᵢ + 𝜹ᵢ))
 𝒗ᵢ + 𝒆ᵢ := (𝒃ᵢ + 𝜺ᵢ) + ∑ⱼ((𝑾ᵢⱼ + 𝜺ⱼ) * (𝒂ⱼ + 𝜹ⱼ))
@@ -337,7 +337,7 @@ explicit "given" and "concluding" expressions.
 𝜀 ~ 𝒆 / (𝝁 + 𝜿)
 ```
 ## Explicit propagation of errors level 3
-```
+```korekto
 # Given:
 𝒂ₕ := ⎡(𝒗ₕ)
 𝒂ₕ + 𝜹ₕ := ⎡(𝒗ₕ + 𝒆ₕ)
