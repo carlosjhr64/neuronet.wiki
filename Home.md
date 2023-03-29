@@ -401,3 +401,21 @@ explicit "given" and "concluding" expressions.
 𝜿 := 𝑾 𝓓𝒂' 𝝁' 
 ? := 𝑾 𝓓𝒂' 𝜿'
 ```
+## Propagation of errors level 4
+
+Starting from scratch, but introducing nu(`𝝂`):
+
+* `𝝂 := 𝝁𝓓𝒂  =  𝝁ₕ * 𝓓(𝒂ₕ)  =  𝝁ₕ * (1 - 𝒂ₕ) * 𝒂ₕ`
+
+And starting with terse notation as explicit has been seen above.
+```korekto
+# Given:
+𝒂 := ⎡𝒗
+𝒂+𝜹 := ⎡ 𝒗+𝒆
+𝒗 := 𝒃+𝑾𝒂'
+𝒗+𝒆 := 𝒃+𝜺+(𝑾+𝜺')(𝒂'+𝜹')
+𝝁 := 1+∑𝒂'
+𝓓𝒂 := (1-𝒂)𝒂
+𝝂 := 𝝁𝓓𝒂
+𝜿 := 𝑾𝝂'
+```
