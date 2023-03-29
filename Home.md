@@ -403,9 +403,9 @@ explicit "given" and "concluding" expressions.
 ```
 ## Propagation of errors level 4
 
-Starting from scratch, but introducing nu(`𝝂`):
+Starting from scratch, but introducing lamda(`𝝀`):
 
-* `𝝂 := 𝝁𝓓𝒂  =  𝝁ₕ * 𝓓(𝒂ₕ)  =  𝝁ₕ * (1 - 𝒂ₕ) * 𝒂ₕ`
+* `𝝀 := 𝝁𝓓𝒂  =  𝝁ₕ * 𝓓(𝒂ₕ)  =  𝝁ₕ * (1 - 𝒂ₕ) * 𝒂ₕ`
 
 And starting with terse notation as explicit has been seen above.
 ```korekto
@@ -416,6 +416,6 @@ And starting with terse notation as explicit has been seen above.
 𝒗+𝒆 := 𝒃+𝜺+(𝑾+𝜺')(𝒂'+𝜹')
 𝝁 := 1+∑𝒂'
 𝓓𝒂 := (1-𝒂)𝒂
-𝝂 := 𝝁𝓓𝒂
-𝜿 := 𝑾𝝂'
+𝝀 := 𝝁𝓓𝒂
+𝜿 := 𝑾𝝀'
 ```
