@@ -73,6 +73,16 @@ Given the above, please allow:
 The next level operator will be a shorthand convenience used in between
 explicit "given" and "concluding" expressions.
 
+## Binary competition
+
+In [The Math of Species Conflict - Numberphile](https://www.youtube.com/watch?v=WR3GqqWAmfw)
+the following function is referred to as "binary competition":
+
+* `𝓑(𝑥) := 𝑥 * (1 - 𝑥)`
+
+This form occurs in the derivative of the squash function, and so I'll use `𝓑`
+in it's expression.
+
 ## Squash
 ```korekto
 # Please let:
@@ -111,8 +121,8 @@ explicit "given" and "concluding" expressions.
 𝓓𝑥⎡𝑥 = 1-⎡𝑥 ⎡𝑥
 𝓓𝑥(⎡(𝑥)) = (1 - ⎡(𝑥)) * ⎡(𝑥)
 # The derivative of squash function in terms of squash:
-𝓓(𝒂) := (1 - 𝒂) * 𝒂
-𝓓𝑥(⎡(𝑥)) = 𝓓(⎡(𝑥))
+𝓓𝑥(⎡(𝑥)) = (1 - ⎡(𝑥)) * ⎡(𝑥)
+         = 𝓑(⎡(𝑥))
 ```
 ## Unsquash
 ```korekto
@@ -237,7 +247,7 @@ explicit "given" and "concluding" expressions.
 # Activation error
 𝒂ₕ + 𝜹ₕ = ⎡(𝒗ₕ + 𝒆ₕ)
 𝒂+𝜹 = ⎡ 𝒗+𝒆
-    ~ ⎡𝒗 + 𝒆𝓓⎡𝒗
+    ~ ⎡𝒗 + 𝒆𝓑⎡𝒗
     ~ ⎡𝒗 + 𝒆(1-⎡𝒗)⎡𝒗
     ~ 𝒂 + 𝒆(1-𝒂)𝒂
 𝒂ₕ + 𝜹ₕ ~ 𝒂ₕ + (𝒆ₕ * (1-𝒂ₕ) * 𝒂ₕ)
@@ -313,7 +323,7 @@ explicit "given" and "concluding" expressions.
         = ⎡(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜀 + 𝜀∑𝒂ⱼ + 𝑾ᵢʲ𝜹ⱼ) # All 𝜺 are the same 𝜀
         = ⎡(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜀(1 + ∑𝒂ⱼ) + 𝑾ᵢʲ𝜹ⱼ)
         = ⎡(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ) # 𝝁ᵢ=1+∑𝒂ⱼ as 𝝁=1+∑𝒂'
-        ~ 𝒂ᵢ + (𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ) 𝓓𝒂ᵢ
+        ~ 𝒂ᵢ + (𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ) 𝓑𝒂ᵢ
         ~ 𝒂ᵢ + (𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ)(1-𝒂ᵢ)𝒂ᵢ
 𝒂ᵢ + 𝜹ᵢ ~ 𝒂ᵢ + (𝜀𝝁ᵢ + ∑ⱼ(𝑾ᵢⱼ * 𝜹ⱼ)) * (1 - 𝒂ᵢ) * 𝒂ᵢ
 # Solve for 𝜹ᵢ:
@@ -346,22 +356,25 @@ explicit "given" and "concluding" expressions.
 𝒗ₕ + 𝒆ₕ := (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * (𝒂ᵢ + 𝜹ᵢ))
 𝝁ₕ := 1 + ∑ᵢ(𝒂ᵢ)
 𝜿ₕ := ∑ᵢ(𝑾ₕᵢ * 𝝁ᵢ * (1 - 𝒂ᵢ) * 𝒂ᵢ)
-   = 𝑾ₕⁱ𝝁ᵢ𝓓𝒂ᵢ
+   = 𝑾ₕⁱ𝝁ᵢ𝓑𝒂ᵢ
 # Assume:
 ∀ₓ{ 𝜺ₓ = 𝜀 }
 𝜀² ~ 0
 𝜀𝜹 ~ 0
 # Recall:
-𝓓⎡(𝑥) = ⎡(𝑥) * (1 - ⎡(𝑥))
-⎡(𝑥 + 𝜀) ~ ⎡(𝑥) + 𝜀 * 𝓓⎡(𝑥)
+𝓓𝑥(⎡(𝑥)) = ⎡(𝑥) * (1 - ⎡(𝑥))
+         = 𝓑(⎡(𝑥))
+⎡(𝑥 + 𝜀) ~ ⎡(𝑥) + 𝜀 * 𝓓𝑥(⎡(𝑥))
+         ~ ⎡(𝑥) + 𝜀 * ⎡(𝑥) * (1 - ⎡(𝑥))
+         ~ ⎡(𝑥) + 𝜀 * 𝓑(⎡(𝑥))
 # Note that one may transpose indeces for each level:
 ₕ⬌ᵢ⬌ⱼ⬌ₖ
 # Solve for level 3 𝜀.
 ## 𝜹ₕ:
 𝒂ₕ + 𝜹ₕ := ⎡(𝒗ₕ + 𝒆ₕ)
-        ~ ⎡𝒗ₕ + 𝒆ₕ * 𝓓⎡𝒗ₕ
-        ~ 𝒂ₕ + 𝒆ₕ * 𝓓⎡𝒗ₕ
-𝜹ₕ ~ 𝒆ₕ * 𝓓⎡𝒗ₕ
+        ~ ⎡𝒗ₕ + 𝒆ₕ * 𝓑⎡𝒗ₕ
+        ~ 𝒂ₕ + 𝒆ₕ * 𝓑⎡𝒗ₕ
+𝜹ₕ ~ 𝒆ₕ * 𝓑⎡𝒗ₕ
    ~ 𝒆ₕ * (1-⎡𝒗ₕ) * ⎡𝒗ₕ 
 𝜹ₕ ~ 𝒆ₕ * (1-𝒂ₕ) * 𝒂ₕ
 ## Expand first level and solve for 𝒆ₕ:
@@ -374,38 +387,38 @@ explicit "given" and "concluding" expressions.
    = 𝜀(1+∑𝒂ᵢ) + 𝑾ₕⁱ𝜹ᵢ + 𝜺ⁱ𝜹ᵢ
    = 𝜀𝝁ₕ + 𝑾ₕⁱ𝜹ᵢ + 𝜺ⁱ𝜹ᵢ
    ~ 𝜀𝝁ₕ + 𝑾ₕⁱ𝜹ᵢ # 𝜺𝜹 vanishes
-   ~ 𝜀𝝁ₕ + 𝑾ₕⁱ𝒆ᵢ𝓓𝒂ᵢ
-   ~ 𝜀𝝁ₕ + 𝑾ₕⁱ(𝓓𝒂ᵢ * 𝒆ᵢ)
-   ~ 𝜀𝝁ₕ + 𝑾ₕⁱ(𝓓𝒂ᵢ * (𝜀 + 𝜺ʲ𝒂ⱼ + 𝑾ᵢʲ𝜹ⱼ + 𝜺ʲ𝜹ⱼ))
-   ~ 𝜀𝝁ₕ + 𝑾ₕⁱ(𝓓𝒂ᵢ * (𝜀 + 𝜺ʲ𝒂ⱼ + 𝑾ᵢʲ𝜹ⱼ)) # 𝜺ʲ𝜹ⱼ vanishes
-   ~ 𝜀𝝁ₕ + 𝑾ₕⁱ(𝜀𝓓𝒂ᵢ(1 + ∑𝒂ⱼ) + 𝓓𝒂ᵢ𝑾ᵢʲ𝜹ⱼ)
-   ~ 𝜀𝝁ₕ + 𝜀𝑾ₕⁱ(𝓓𝒂ᵢ(1 + ∑𝒂ⱼ)) + 𝑾ₕⁱ(𝓓𝒂ᵢ𝑾ᵢʲ𝜹ⱼ)
-   ~ 𝜀𝝁ₕ + 𝜀𝑾ₕⁱ𝓓𝒂ᵢ𝝁ᵢ + 𝑾ₕⁱ(𝓓𝒂ᵢ𝑾ᵢʲ𝜹ⱼ)
-   ~ 𝜀𝝁ₕ + 𝜀𝜿ₕ + 𝑾ₕⁱ(𝓓𝒂ᵢ𝑾ᵢʲ𝜹ⱼ)
-   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + 𝑾ₕⁱ(𝓓𝒂ᵢ𝑾ᵢʲ𝜹ⱼ) # Level 2 plus an additional term due to 𝜹ⱼ
-𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓓𝒂ᵢ * ∑ⱼ(𝑾ᵢⱼ * 𝜹ⱼ))
+   ~ 𝜀𝝁ₕ + 𝑾ₕⁱ𝒆ᵢ𝓑𝒂ᵢ
+   ~ 𝜀𝝁ₕ + 𝑾ₕⁱ(𝓑𝒂ᵢ * 𝒆ᵢ)
+   ~ 𝜀𝝁ₕ + 𝑾ₕⁱ(𝓑𝒂ᵢ * (𝜀 + 𝜺ʲ𝒂ⱼ + 𝑾ᵢʲ𝜹ⱼ + 𝜺ʲ𝜹ⱼ))
+   ~ 𝜀𝝁ₕ + 𝑾ₕⁱ(𝓑𝒂ᵢ * (𝜀 + 𝜺ʲ𝒂ⱼ + 𝑾ᵢʲ𝜹ⱼ)) # 𝜺ʲ𝜹ⱼ vanishes
+   ~ 𝜀𝝁ₕ + 𝑾ₕⁱ(𝜀𝓑𝒂ᵢ(1 + ∑𝒂ⱼ) + 𝓑𝒂ᵢ𝑾ᵢʲ𝜹ⱼ)
+   ~ 𝜀𝝁ₕ + 𝜀𝑾ₕⁱ(𝓑𝒂ᵢ(1 + ∑𝒂ⱼ)) + 𝑾ₕⁱ(𝓑𝒂ᵢ𝑾ᵢʲ𝜹ⱼ)
+   ~ 𝜀𝝁ₕ + 𝜀𝑾ₕⁱ𝓑𝒂ᵢ𝝁ᵢ + 𝑾ₕⁱ(𝓑𝒂ᵢ𝑾ᵢʲ𝜹ⱼ)
+   ~ 𝜀𝝁ₕ + 𝜀𝜿ₕ + 𝑾ₕⁱ(𝓑𝒂ᵢ𝑾ᵢʲ𝜹ⱼ)
+   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + 𝑾ₕⁱ(𝓑𝒂ᵢ𝑾ᵢʲ𝜹ⱼ) # Level 2 plus an additional term due to 𝜹ⱼ
+𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓑𝒂ᵢ * ∑ⱼ(𝑾ᵢⱼ * 𝜹ⱼ))
 # Recall that in level 2, 𝜹ⱼ was zero, but level three continues...
-𝜹 ~ 𝒆𝓓𝒂
-𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓓𝒂ᵢ * ∑ⱼ(𝑾ᵢⱼ * 𝒆ⱼ𝓓𝒂ⱼ))
-   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓓𝒂ᵢ * 𝑾ᵢʲ𝓓𝒂ⱼ𝒆ⱼ)
-   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓓𝒂ᵢ * 𝑾ᵢʲ𝓓𝒂ⱼ( 𝜀 + 𝜺ᵏ𝒂ₖ + 𝑾ⱼᵏ𝜹ₖ + 𝜺ᵏ𝜹ₖ ))
+𝜹 ~ 𝒆𝓑𝒂
+𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓑𝒂ᵢ * ∑ⱼ(𝑾ᵢⱼ * 𝒆ⱼ𝓑𝒂ⱼ))
+   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓑𝒂ᵢ * 𝑾ᵢʲ𝓑𝒂ⱼ𝒆ⱼ)
+   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓑𝒂ᵢ * 𝑾ᵢʲ𝓑𝒂ⱼ( 𝜀 + 𝜺ᵏ𝒂ₖ + 𝑾ⱼᵏ𝜹ₖ + 𝜺ᵏ𝜹ₖ ))
 # For level three, 𝜹ₖ is zero:
-𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓓𝒂ᵢ * 𝑾ᵢʲ𝓓𝒂ⱼ( 𝜀+𝜺ᵏ𝒂ₖ ))
-   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓓𝒂ᵢ * 𝜀𝑾ᵢʲ𝓓𝒂ⱼ(1+∑𝒂ₖ))
-   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓓𝒂ᵢ * 𝜀𝜿ᵢ)
-   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + 𝜀𝑾ₕⁱ𝓓𝒂ᵢ𝜿ᵢ
-   ~ 𝜀(𝝁ₕ + 𝜿ₕ + 𝑾ₕⁱ𝓓𝒂ᵢ𝜿ᵢ)
-𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜿ₕ + ∑ᵢ(𝑾ₕᵢ * 𝓓𝒂ᵢ * 𝜿ᵢ))
+𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓑𝒂ᵢ * 𝑾ᵢʲ𝓑𝒂ⱼ( 𝜀+𝜺ᵏ𝒂ₖ ))
+   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓑𝒂ᵢ * 𝜀𝑾ᵢʲ𝓑𝒂ⱼ(1+∑𝒂ₖ))
+   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + ∑ᵢ(𝑾ₕᵢ * 𝓑𝒂ᵢ * 𝜀𝜿ᵢ)
+   ~ 𝜀(𝝁ₕ + 𝜿ₕ) + 𝜀𝑾ₕⁱ𝓑𝒂ᵢ𝜿ᵢ
+   ~ 𝜀(𝝁ₕ + 𝜿ₕ + 𝑾ₕⁱ𝓑𝒂ᵢ𝜿ᵢ)
+𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜿ₕ + ∑ᵢ(𝑾ₕᵢ * 𝓑𝒂ᵢ * 𝜿ᵢ))
 # Any pattern yet?
 𝝁 := 1 + ∑𝒂'
-𝜿 := 𝑾 𝓓𝒂' 𝝁' 
-? := 𝑾 𝓓𝒂' 𝜿'
+𝜿 := 𝑾 𝓑𝒂' 𝝁'
+? := 𝑾 𝓑𝒂' 𝜿'
 ```
 ## Propagation of errors level 4
 
 Starting from scratch, but introducing lamda(`𝝀`):
 
-* `𝝀 := 𝝁𝓓𝒂  =  𝝁ₕ * 𝓓(𝒂ₕ)  =  𝝁ₕ * (1 - 𝒂ₕ) * 𝒂ₕ`
+* `𝝀 := 𝝁𝓑𝒂  =  𝝁ₕ * 𝓑(𝒂ₕ)  =  𝝁ₕ * (1 - 𝒂ₕ) * 𝒂ₕ`
 
 And starting with terse notation as explicit has been seen above.
 ```korekto
@@ -415,7 +428,7 @@ And starting with terse notation as explicit has been seen above.
 𝒗 := 𝒃+𝑾𝒂'
 𝒗+𝒆 := 𝒃+𝜺+(𝑾+𝜺')(𝒂'+𝜹')
 𝝁 := 1+∑𝒂'
-𝓓𝒂 := (1-𝒂)𝒂
-𝝀 := 𝝁𝓓𝒂
+𝓑𝒂 := (1-𝒂)𝒂
+𝝀 := 𝝁𝓑𝒂
 𝜿 := 𝑾𝝀'
 ```
