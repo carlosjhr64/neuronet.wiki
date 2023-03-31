@@ -431,6 +431,7 @@ And starting with terse notation as explicit has been seen above.
 𝓑𝒂 := (1-𝒂)𝒂
 𝝀 := 𝝁𝓑𝒂
 𝜿 := 𝑾𝝀'
+𝜾 := 𝑾 𝓑𝒂' 𝜿'
 # Find level four 𝜀:
 𝒗+𝒆 := 𝒃+𝜺+(𝑾+𝜺')(𝒂'+𝜹')
     = 𝒃+𝜺+(𝑾𝒂'+𝑾𝜹' +  𝜺'𝒂'+𝜺'𝜹')
@@ -462,4 +463,9 @@ And starting with terse notation as explicit has been seen above.
 # Subtitute out 𝒆":
 𝒆 ~ 𝜺𝝁 + 𝑾𝜹'  ⇒  𝒆" ~ 𝜺𝝁" + 𝑾𝜹"'
 𝒆 ~ 𝜺(𝝁 + 𝜿) + 𝑾 𝑾'𝓑𝒂"(𝜺𝝁" + 𝑾𝜹"')
+  ~ 𝜺(𝝁 + 𝜿) + 𝑾 𝑾'(𝓑𝒂"𝜺𝝁" + 𝓑𝒂"𝑾𝜹"')
+  ~ 𝜺(𝝁 + 𝜿) + 𝑾 𝑾'𝓑𝒂"𝜺𝝁" + 𝑾 𝑾'𝓑𝒂"𝑾𝜹"'
+  ~ 𝜺(𝝁 + 𝜿) + 𝜺𝑾 𝑾'𝝁"𝓑𝒂" + 𝑾 𝑾'𝓑𝒂"𝑾𝜹"' # reorder
+  ~ 𝜺(𝝁 + 𝜿) + 𝜺𝑾 𝑾'𝝀" + 𝑾 𝑾'𝓑𝒂"𝑾𝜹"'
+  ~ 𝜺(𝝁 + 𝜿 + 𝑾 𝑾'𝝀") + 𝑾 𝑾'𝓑𝒂"𝑾𝜹"' # Should have recovered level 3... :-??
 ```
