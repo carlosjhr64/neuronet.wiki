@@ -412,7 +412,7 @@ in it's expression.
 # Any pattern yet?
 𝝁 := 1 + ∑𝒂'
 𝜿 := 𝑾 𝓑𝒂' 𝝁'
-? := 𝑾 𝓑𝒂' 𝜿'
+𝜾 := 𝑾 𝓑𝒂' 𝜿'
 ```
 ## Propagation of errors level 4
 
@@ -455,5 +455,11 @@ And starting with terse notation as explicit has been seen above.
   ~ 𝜺𝝁 + 𝜺𝑾 𝝁'𝓑𝒂' + 𝑾 𝑾'𝜹" # reorder
   ~ 𝜺𝝁 + 𝜺𝑾𝝀' + 𝑾 𝑾'𝜹"
   ~ 𝜺(𝝁 + 𝑾𝝀') + 𝑾 𝑾'𝜹"
-  ~ 𝜺(𝝁 + 𝜿) + 𝑾 𝑾'𝜹" # recovered level two 𝒆 with additional 𝑾 𝑾'𝜹" term
+𝒆 ~ 𝜺(𝝁 + 𝜿) + 𝑾 𝑾'𝜹" # recovered level two 𝒆 with additional 𝑾 𝑾'𝜹" term
+# Estimate 𝜹" and substitute out:
+𝜹" ~ 𝒆"𝓑𝒂"
+𝒆 ~ 𝜺(𝝁 + 𝜿) + 𝑾 𝑾'𝓑𝒂"𝒆"
+# Subtitute out 𝒆":
+𝒆 ~ 𝜺𝝁 + 𝑾𝜹'  ⇒  𝒆" ~ 𝜺𝝁" + 𝑾𝜹"'
+𝒆 ~ 𝜺(𝝁 + 𝜿) + 𝑾 𝑾'𝓑𝒂"(𝜺𝝁" + 𝑾𝜹"')
 ```
