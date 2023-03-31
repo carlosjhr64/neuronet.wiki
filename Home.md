@@ -129,6 +129,8 @@ in it's expression.
 # Recall that Log and Exp are inverses:
 ⌊(⌉(𝑥)) = 𝑥
 ⌊⌉𝑥 = 𝑥
+# Recall that Log(1)=0
+⌊(1) = 0
 # Define the unsquash function:
 ⌋(𝑥) := Math.log(𝑥 / (1 - 𝑥))
 ⌋(𝑥) = ⌊(𝑥 / (1 - 𝑥))
@@ -136,9 +138,9 @@ in it's expression.
 # Show that unsquash is the inverse of squash:
 ⌋(⌈(𝑥)) = ⌋(⌈(𝑥))
 ⌋⌈𝑥 = ⌋ ⌈𝑥
-    = ⌊ ⌈𝑥/(1-⌈𝑥)   # by definition of unsquash, it's the log of...
+    = ⌊ ⌈𝑥/(1-⌈𝑥)  # by definition of unsquash, it's the log of...
     = ⌊⌈𝑥 - ⌊ 1-⌈𝑥
-    = ⌊ ⌉𝑥/(⌉𝑥+1) - ⌊ 1-⌈𝑥   # by alternate definition of squash.
+    = ⌊ ⌉𝑥/(⌉𝑥+1) - ⌊ 1-⌈𝑥  # by alternate definition of squash.
     = ⌊⌉𝑥 - ⌊ ⌉𝑥+1 - ⌊ 1-⌈𝑥
     = 𝑥 - ⌊ ⌉𝑥+1 - ⌊ 1-⌈𝑥
     = 𝑥 - ⌊ ⌉𝑥+1 - ⌊ 1-⌉𝑥/(⌉𝑥+1)
