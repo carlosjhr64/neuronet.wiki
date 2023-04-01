@@ -35,7 +35,6 @@ And once indices are shown, they may be temporarily dropped:
 * ∑ₙ(𝑾ₙ*𝒂ₙ) = 𝑾ⁿ𝒂ₙ = 𝑾𝒂
 
 Be aware of these rules.
-Nonetheless, I start and end with the explicit notation.
 
 ## Style
 
@@ -69,9 +68,6 @@ Given the above, please allow:
 * `𝒂 = ⌈(𝒃 + 𝑾 𝒂')`
 * `𝒂 = ⌈ 𝒃+𝑾(𝒂')`
 * `𝒂 = ⌈ 𝒃+𝑾𝒂'`
-
-The next level operator will be a shorthand convenience used in between
-explicit "given" and "concluding" expressions.
 
 ## Binary competition
 
@@ -298,27 +294,29 @@ in it's expression.
 𝒆 ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝒆'
   ~ 𝜀𝝁 + 𝑾 𝓑𝒂'(𝜀𝝁' + 𝑾'𝜹")
   ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝜀𝝁' + 𝑾 𝓑𝒂'𝑾'𝜹"
-  ~ 𝜀𝝁 + 𝜀𝑾 𝝁'𝓑𝒂' + 𝑾 𝓑𝒂'𝑾'𝜹" # reorder
-# Introduce kappa:
-𝜿ₕ := ∑ᵢ(𝑾ₕᵢ * 𝝁ᵢ * (1 - 𝒂ᵢ) * 𝒂ᵢ)
-𝜿 = 𝑾 𝝁'𝓑𝒂'
-# Substitute in 𝜿:
-𝒆 ~ 𝜀𝝁 + 𝜀𝑾 𝝁'𝓑𝒂' + 𝑾 𝓑𝒂'𝑾'𝜹"
-  ~ 𝜀𝝁 + 𝜀𝜿 + 𝑾 𝓑𝒂'𝑾'𝜹"
+  ~ 𝜀𝝁 + 𝜀𝑾 𝓑𝒂'𝝁' + 𝑾 𝓑𝒂'𝑾'𝜹" # reorder
+  ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁') + 𝑾 𝓑𝒂'𝑾'𝜹"
+# Introduce 𝓦 :
+𝓦ₕ(𝝁ᵢ) := ∑ᵢ 𝑾ₕᵢ𝓑𝒂ᵢ𝝁ᵢ
+𝓦ₕ = 𝑾ₕⁱ𝓑𝒂ᵢ
+𝓦 = 𝑾 𝓑𝒂'
+𝓦 𝝁' = 𝑾 𝓑𝒂'𝝁'
+# Substitute in 𝓦 :
+𝒆 ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁') + 𝑾 𝓑𝒂'𝑾'𝜹"
+  ~ 𝜀(𝝁 + 𝓦 𝝁') + 𝓦 𝑾'𝜹"
 # *** Equipartioned error level two ***
 # For level two, 𝜹"=0
-𝒆 ~ 𝜀𝝁 + 𝜀𝜿
-  ~ 𝜀(𝝁+𝜿)
-𝒆ₕ ~ 𝜀 * (𝝁ₕ + 𝜿ₕ)
+𝒆 ~ 𝜀(𝝁 + 𝓦 𝝁')
+𝒆ₕ ~ 𝜀 * (𝝁ₕ + 𝓦ₕ𝝁ᵢ)
 # Solve for 𝜀:
-𝜀 ~ 𝒆 / 𝝁+𝜿
-𝜀ₕ ~ 𝒆ₕ / (𝝁ₕ + 𝜿ₕ)
+𝜀 ~ 𝒆 / (𝝁 + 𝓦 𝝁')
+𝜀ₕ ~ 𝒆ₕ / (𝝁ₕ + 𝓦ₕ𝝁ᵢ)
 # Notice that:
 0 < 𝒂 < 1
 0 < 𝓑𝒂=(1-𝒂)𝒂 < 0.25 = ¼
 # So there's an upper bound for 𝒆:
-𝒆 ~ 𝜀(𝝁 + 𝜿)
-  ~ 𝜀(𝝁 + 𝑾 𝝁'𝓑𝒂')
+𝒆 ~ 𝜀(𝝁 + 𝓦 𝝁')
+  ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁')
 |𝒆| < |𝜀(𝝁 + ¼𝑾 𝝁')|
 # Assume 𝒂 is somewhat random about 0.5=½ in a level of size large N:
 𝝁 = 1+∑𝒂'  ⇒  𝔪 ~ 1+½N ~ ½N
