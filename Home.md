@@ -286,37 +286,54 @@ in it's expression.
 𝒆 ~ 𝑾𝜹' + 𝜀(1+∑𝒂')
 𝒆 ~ 𝑾𝜹' + 𝜀𝝁
 𝒆 ~ 𝜀𝝁 + 𝑾𝜹' # Same as level one with an extra +𝑾𝜹'
-# Recall 𝜹 ~ 𝒆(1-𝒂)𝒂:
-𝒆 ~ 𝜀𝝁 + 𝑾 𝜀𝝁'(1-𝒂')𝒂'
-𝒆 ~ 𝜀(𝝁 + 𝑾 𝝁'(1-𝒂')𝒂')
-𝒆ₕ ~ 𝜀(𝝁ₕ + 𝑾ₕⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ)
-𝒆ₕ ~ 𝜀 * (𝝁ₕ + ∑ᵢ(𝑾ₕᵢ * 𝝁ᵢ * (1 - 𝒂ᵢ) * 𝒂ᵢ))
-# *** Equipartioned error level two ***
-# Solve for 𝜀:
-𝜀 = 𝒆ₕ / (𝝁ₕ + ∑ᵢ(𝑾ₕᵢ * 𝝁ᵢ * (1 - 𝒂ᵢ) * 𝒂ᵢ))
-𝜀 = 𝒆 /(𝝁 + 𝑾 𝝁'(1-𝒂')𝒂')
-# With kappa:
+# Recall 𝜹 ~ 𝒆𝓑𝒂:
+𝒂+𝜹 = ⌈ 𝒗+𝒆
+    ~ 𝒂 + 𝒆𝓑𝒂
+𝜹 ~ 𝒆𝓑𝒂
+# Substitute out 𝜹':
+𝒆 ~ 𝜀𝝁 + 𝑾𝜹'
+  ~ 𝜀𝝁 + 𝑾 𝒆'𝓑𝒂'
+  ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝒆'
+# Substitute out 𝒆':
+𝒆 ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝒆'
+  ~ 𝜀𝝁 + 𝑾 𝓑𝒂'(𝜀𝝁' + 𝑾'𝜹")
+  ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝜀𝝁' + 𝑾 𝓑𝒂'𝑾'𝜹"
+  ~ 𝜀𝝁 + 𝜀𝑾 𝝁'𝓑𝒂' + 𝑾 𝓑𝒂'𝑾'𝜹" # reorder
+# Introduce kappa:
 𝜿ₕ := ∑ᵢ(𝑾ₕᵢ * 𝝁ᵢ * (1 - 𝒂ᵢ) * 𝒂ᵢ)
-𝜀 = 𝒆 / 𝝁+𝜿
-𝜀ₕ = 𝒆ₕ / (𝝁ₕ + 𝜿ₕ)
+𝜿 = 𝑾 𝝁'𝓑𝒂'
+# Substitute in 𝜿:
+𝒆 ~ 𝜀𝝁 + 𝜀𝑾 𝝁'𝓑𝒂' + 𝑾 𝓑𝒂'𝑾'𝜹"
+  ~ 𝜀𝝁 + 𝜀𝜿 + 𝑾 𝓑𝒂'𝑾'𝜹"
+# *** Equipartioned error level two ***
+# For level two, 𝜹"=0
+𝒆 ~ 𝜀𝝁 + 𝜀𝜿
+  ~ 𝜀(𝝁+𝜿)
+𝒆ₕ ~ 𝜀 * (𝝁ₕ + 𝜿ₕ)
+# Solve for 𝜀:
+𝜀 ~ 𝒆 / 𝝁+𝜿
+𝜀ₕ ~ 𝒆ₕ / (𝝁ₕ + 𝜿ₕ)
 # Notice that:
 0 < 𝒂 < 1
-0 < a(1-a) < 0.25 = ¼
-# So there's an upper bound for 𝒆ₕ:
-|𝒆ₕ| < |𝜀 * (𝝁ₕ + ∑ᵢ(𝑾ₕᵢ * 𝝁ᵢ * ¼))|
+0 < 𝓑𝒂=(1-𝒂)𝒂 < 0.25 = ¼
+# So there's an upper bound for 𝒆:
+𝒆 ~ 𝜀(𝝁 + 𝜿)
+  ~ 𝜀(𝝁 + 𝑾 𝝁'𝓑𝒂')
 |𝒆| < |𝜀(𝝁 + ¼𝑾 𝝁')|
-# Consider case when weights are set to one:
-|𝒆| <~ |𝜀(𝝁 + ¼∑𝝁')|
-# Consider case when activations are ½ and large enumeration N:
-𝝁 = 1+∑𝒂'
-𝖚 = 1+N*½ ~ ½N
-𝒆 ~ 𝜀(𝖚+¼𝖚N)
-  ~ 𝜀(½N + ¼*½N*N)
-  ~ ½𝜀(N + ¼N*N)
-  ~ ½𝜀(N + ¼N²)
-# Very large N?
-𝒆 ~ 𝜀N²/8
-𝜀 ~ 8𝒆 / N²
+# Assume 𝒂 is somewhat random about 0.5=½ in a level of size large N:
+𝝁 = 1+∑𝒂'  ⇒  𝔪 ~ 1+½N ~ ½N
+|𝒆| <~ |𝜀(𝔪 + ¼𝔪 ∑𝑾)|
+# Consider the case when weights are random plus or minus one.
+# Let this be like a random walk of N steps.
+# Then ∑𝑾 ~ √N:
+|𝒆| <~ |𝜀(𝔪 + ¼𝔪 √N)|
+    <~ |𝜀(½N + ¼*½N*√N)|
+    <~ N|𝜀(½ + ¼*½√N)|
+|𝒆| <~ N√(N)|𝜀|/8
+# If you don't believe the random walk and are pessimistic, you might prefer
+# using N²:
+𝒆 <~ 𝜀N√N/8 < 𝜀N²/8
+𝜀 ~> 8𝒆 / N√N > 8𝒆/N²
 ```
 ## Explicit propagation of errors level 2
 ```korekto
