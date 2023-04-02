@@ -236,10 +236,10 @@ in it's expression.
 𝜀 = 𝒆/𝝁
 𝒆 = 𝜀𝝁
 𝒆ₕ = 𝜀 * 𝝁ₕ
-# As an estimate, set 𝒂~½ and the length of ∑ᵢ at N:
-𝜀 ~ 𝒆 / (1 + ½N)
+# As an estimate, set 𝒂~½ and the length of ∑ᵢ at 𝑁:
+𝜀 ~ 𝒆 / (1 + ½𝑁)
 # Or very roughly:
-𝜀 ~ 2𝒆/N
+𝜀 ~ 2𝒆/𝑁
 # Activation error
 𝒂ₕ + 𝜹ₕ = ⌈(𝒗ₕ + 𝒆ₕ)
 𝒂+𝜹 = ⌈ 𝒗+𝒆
@@ -316,20 +316,20 @@ in it's expression.
 𝒆 ~ 𝜀(𝝁 + 𝜧 𝝁')
   ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁')
 |𝒆| < |𝜀(𝝁 + ¼𝑾 𝝁')|
-# Assume 𝒂 is somewhat random about 0.5=½ in a level of size large N:
-𝝁 = 1+∑𝒂'  ⇒  𝔪 ~ 1+½N ~ ½N
+# Assume 𝒂 is somewhat random about 0.5=½ in a level of size large 𝑁:
+𝝁 = 1+∑𝒂'  ⇒  𝔪 ~ 1+½𝑁 ~ ½𝑁
 |𝒆| <~ |𝜀(𝔪 + ¼𝔪 ∑𝑾)|
 # Consider the case when weights are random plus or minus one.
-# Let this be like a random walk of N steps.
-# Then ∑𝑾 ~ √N:
-|𝒆| <~ |𝜀(𝔪 + ¼𝔪 √N)|
-    <~ |𝜀(½N + ¼*½N*√N)|
-    <~ N|𝜀(½ + ¼*½√N)|
-|𝒆| <~ N√(N)|𝜀|/8
+# Let this be like a random walk of 𝑁 steps.
+# Then ∑𝑾 ~ √𝑁:
+|𝒆| <~ |𝜀(𝔪 + ¼𝔪 √𝑁)|
+    <~ |𝜀(½𝑁 + ¼*½𝑁*√𝑁)|
+    <~ 𝑁|𝜀(½ + ¼*½√𝑁)|
+|𝒆| <~ 𝑁√(𝑁)|𝜀|/8
 # If you don't believe the random walk and are pessimistic, you might prefer
-# using N²:
-𝒆 <~ 𝜀N√N/8 < 𝜀N²/8
-𝜀 ~> 8𝒆 / N√N > 8𝒆/N²
+# using 𝑁²:
+𝒆 <~ 𝜀𝑁√𝑁/8 < 𝜀𝑁²/8
+𝜀 ~> 8𝒆 / 𝑁√𝑁 > 8𝒆/𝑁²
 ```
 ## Explicit propagation of errors level 2
 ```korekto
@@ -431,8 +431,28 @@ in it's expression.
 𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ + 𝜧ₕⁱ𝜧ᵢʲ𝝁ⱼ)
 ```
 ## General propagation of errors
-
-The above establishes a clear pattern:
-
-* `𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ + 𝜧ₕⁱ𝜧ᵢʲ𝝁ⱼ + 𝜧ₕⁱ𝜧ᵢʲ𝜧ⱼᵏ𝝁ₖ + ...)`
-* `𝒆 ~ 𝜀(𝝁 + 𝜧 𝝁' + 𝜧 𝜧'𝝁" + 𝜧 𝜧'𝜧"𝝁"' + ...)`
+```korekto
+# The above establishes a clear pattern:
+𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ + 𝜧ₕⁱ𝜧ᵢʲ𝝁ⱼ + 𝜧ₕⁱ𝜧ᵢʲ𝜧ⱼᵏ𝝁ₖ + ...)
+𝒆 ~ 𝜀(𝝁 + 𝜧 𝝁' + 𝜧 𝜧'𝝁" + 𝜧 𝜧'𝜧"𝝁"' + ...)
+# Error bound estimate:
+0 < 𝒂 < 1
+0 < 𝓑𝒂=(1-𝒂)𝒂 < 0.25 = ¼
+|𝓑𝒂| ~ ¼
+|𝒂| ~ ½
+|𝝁| ~ 1+∑|𝒂'|
+    ~ 1+∑½
+    ~ 1+½𝑁 := 𝔪
+|∑𝑾| ~ √𝑁 # random walk
+|𝜧| ~ |𝑾||𝓑𝒂|
+    ~ ¼√𝑁
+|𝒆| ~ |𝜀|(|𝝁| + |𝜧 𝝁'| + |𝜧 𝜧'𝝁"| + |𝜧 𝜧'𝜧"𝝁"'| + ...)
+    ~ |𝜀|(𝔪 + |𝜧 |𝔪 + |𝜧 𝜧'|𝔪 + |𝜧 𝜧'𝜧"'|𝔪 + ...)
+    ~ |𝜀|𝔪(1 + |𝜧| + |𝜧|² + |𝜧|³ + ...)
+# Consider very large 𝑁 on each level in an 𝑛+2 layer network:
+|𝒆| ~ |𝜀|½𝑁(¼√𝑁)ⁿ
+# For a 3 layer network(input, middle, and output layers), 𝑛=1:
+|𝒆| ~ |𝜀|𝔪(1 + |𝜧|)
+    ~ |𝜀|𝑁√𝑁 / 8 # 𝑁>>1, large 𝑁
+|𝜀| ~ 8|𝒆| / 𝑁√𝑁 # 𝑁>>1
+```
