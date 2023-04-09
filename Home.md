@@ -30,7 +30,7 @@ The product, `*`, may be implied:
 Definitions are set by `:=` and consequent equivalences by `=`.
 
 I may use Einstein notation.
-And once indices are shown, they may be temporarily dropped:
+And once indices are shown, they may be dropped:
 
 * ∑ₙ(𝑾ₙ*𝒂ₙ) = 𝑾ⁿ𝒂ₙ = 𝑾𝒂
 
