@@ -208,7 +208,7 @@ in it's expression.
 # Value is the unsquashed activation:
 𝒗ₕ := ⌋(𝒂ₕ)
 𝒗 = ⌋𝒂
-# Error in ouput value from errors in bias and weights:
+# Error in output value from errors in bias and weights:
 𝒗ₕ + 𝒆ₕ := (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * 𝒂ᵢ)
 𝒗+𝒆 = 𝒃+𝜺 + (𝑾+𝜺')𝒂'
 𝒆 = 𝒃+𝜺 + (𝑾+𝜺')𝒂'- 𝒗
@@ -225,7 +225,7 @@ in it's expression.
    = 𝜀 + 𝜀∑𝒂ᵢ
    = 𝜀(1 + ∑𝒂ᵢ)
 𝒆ₕ = 𝜀 * (1 + ∑ᵢ(𝒂ᵢ))
-# *** Equipartioned error level one ***
+# *** Equipartitioned error level one ***
 # Solve for 𝜀:
 𝜀 = 𝒆ₕ / 1+∑𝒂ᵢ
 𝜀 = 𝒆ₕ / (1 + ∑ᵢ(𝒂ᵢ))
@@ -302,7 +302,7 @@ in it's expression.
 # Substitute in 𝜧 :
 𝒆 ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁') + 𝑾 𝓑𝒂'𝑾'𝜹"
   ~ 𝜀(𝝁 + 𝜧 𝝁') + 𝜧 𝑾'𝜹"
-# *** Equipartioned error level two ***
+# *** Equipartitioned error level two ***
 # For level two, 𝜹"=0
 𝒆 ~ 𝜀(𝝁 + 𝜧 𝝁')
 𝒆ₕ ~ 𝜀 * (𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ)
@@ -389,7 +389,7 @@ in it's expression.
 ⌈(𝑥 + 𝜀) ~ ⌈(𝑥) + 𝜀 * 𝓓𝑥(⌈(𝑥))
          ~ ⌈(𝑥) + 𝜀 * ⌈(𝑥) * (1 - ⌈(𝑥))
          ~ ⌈(𝑥) + 𝜀 * 𝓑(⌈(𝑥))
-# Note that one may transpose indeces for each level:
+# Note that one may transpose indices for each level:
 ₕ⬌ᵢ⬌ⱼ⬌ₖ
 # Solve for level 3 𝜀.
 ## 𝜹ᵢ:
@@ -458,7 +458,7 @@ in it's expression.
 ```
 ## Legacy
 ```korekto
-# In trying to find the recursion pattern, I came accross several interesting
+# In trying to find the recursion pattern, I came across several interesting
 # expressions.  I define them all here, including the ones actually used above:
 𝓑𝒂 := 𝒂(1-𝒂)
 𝒂 := ⌈𝒗
