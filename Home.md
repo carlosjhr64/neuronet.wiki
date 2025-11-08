@@ -32,7 +32,7 @@ Definitions are set by `≜` and consequent equivalences by `=`.
 I may use Einstein notation.
 And once indices are shown, they may be dropped:
 
-* `∑ₙ(𝑾ₙ*𝒂ₙ) = 𝑾ⁿ𝒂ₙ = 𝑾𝒂`
+* `∑ₙ(𝑾ₙ*𝒂ₙ) ≜ 𝑾ⁿ𝒂ₙ = 𝑾𝒂`
 
 Be aware of these rules.
 
@@ -43,12 +43,12 @@ Referencing Wikipedia's
 and
 [Unicode subscripts and superscripts:](https://en.wikipedia.org/wiki/Unicode_subscripts_and_superscripts)
 
-* Italic small(𝑎..𝑧): scalar variables
-* Bold italic small(𝒂..𝒛): single-indexed variables, vectors.
-* Bold italic capital(𝑨..𝒁): multi-indexed variables, matrices.
-* Bold script capital(𝓐..𝓩): operators, like 𝓓𝑥.
-* Double struck small(𝕒..𝕫): finite ordered sets.
-* Bold Fraktur small(𝖆..𝖟): derived constant parameters.
+* Italic small(`𝑎..𝑧`): scalar variables
+* Bold italic small(`𝒂..𝒛`): single-indexed variables, vectors.
+* Bold italic capital(`𝑨..𝒁`): multi-indexed variables, matrices.
+* Bold script capital(`𝓐..𝓩`): operators, like 𝓓𝑥.
+* Double struck small(`𝕒..𝕫`): finite ordered sets.
+* Bold Fraktur small(`𝖆..𝖟`): derived constant parameters.
 
 ## Next level unary postfix operator
 
