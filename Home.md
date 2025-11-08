@@ -74,7 +74,7 @@ Given the above, please allow:
 In [The Math of Species Conflict - Numberphile](https://www.youtube.com/watch?v=WR3GqqWAmfw)
 the following function is referred to as "binary competition":
 
-* `𝓑(𝑥) := 𝑥 * (1 - 𝑥)`
+* `𝓑(𝑥) ≜ 𝑥 * (1 - 𝑥)`
 
 This form occurs in the derivative of the squash function, and so I'll use `𝓑`
 in it's expression.
