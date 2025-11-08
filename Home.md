@@ -43,12 +43,12 @@ Referencing Wikipedia's
 and
 [Unicode subscripts and superscripts:](https://en.wikipedia.org/wiki/Unicode_subscripts_and_superscripts)
 
-* Italic small: scalar variables `𝑎..𝑧`
-* Bold italic small: single-indexed variables, vectors `𝒂..𝒛`
+* Italic small:        scalar variables                  `𝑎..𝑧`
+* Bold italic small:   single-indexed variables, vectors `𝒂..𝒛`
 * Bold italic capital: multi-indexed variables, matrices `𝑨..𝒁`
-* Bold script capital: operators, like `𝓓𝑥` `𝓐..𝓩`
-* Double struck small: finite ordered sets `𝕒..𝕫`
-* Bold Fraktur small: derived constant parameters `𝖆..𝖟`
+* Bold script capital: operators, like `𝓓𝑥`              `𝓐..𝓩`
+* Double struck small: finite ordered sets               `𝕒..𝕫`
+* Bold Fraktur small:  derived constant parameters       `𝖆..𝖟`
 
 ## Next level unary postfix operator
 
