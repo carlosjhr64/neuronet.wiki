@@ -152,7 +152,7 @@ in it's expression.
 ## Activation and value of a neuron
 ```korekto
 # The activation of the h-th Neuron(in level h connecting to level i):
-𝒂ₕ := ⌈(𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ))
+𝒂ₕ ≜ ⌈(𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ))
    = ⌈ 𝒃ₕ+𝑾ⁱ𝒂ᵢ
 𝒂 = ⌈ 𝒃+𝑾𝒂'
 ⌋𝒂 = 𝒃+𝑾𝒂'
