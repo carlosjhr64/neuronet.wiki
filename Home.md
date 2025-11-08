@@ -121,14 +121,14 @@ in it's expression.
 ## Unsquash
 ```korekto
 # Please let:
-⌊(𝑥) := Math.log(𝑥)
+⌊(𝑥) ≜ Math.log(𝑥)
 # Recall that Log and Exp are inverses:
 ⌊(⌉(𝑥)) = 𝑥
 ⌊⌉𝑥 = 𝑥
 # Recall that Log(1)=0
 ⌊(1) = 0
 # Define the unsquash function:
-⌋(𝑥) := Math.log(𝑥 / (1 - 𝑥))
+⌋(𝑥) ≜ Math.log(𝑥 / (1 - 𝑥))
 ⌋(𝑥) = ⌊(𝑥 / (1 - 𝑥))
 ⌋𝑥 = ⌊ 𝑥/(1-𝑥)
 # Show that unsquash is the inverse of squash:
