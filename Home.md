@@ -47,7 +47,7 @@ and
 * Bold italic small:   single-indexed variables, vectors `𝒂..𝒛`
 * Bold italic capital: multi-indexed variables, matrices `𝑨..𝒁`
 * Bold script capital: operators, like `𝓓𝑥`              `𝓐..𝓩`
-* Double struck small: finite ordered sets               `𝕒..𝕫`
+* Double struck small: finite ordered lists              `𝕒..𝕫`
 * Bold Fraktur small:  derived constant parameters       `𝖆..𝖟`
 
 ## Next level unary postfix operator
@@ -166,9 +166,9 @@ in it's expression.
 ## Mirroring
 ```korekto
 # The bias and weight of a neuron that roughly mirrors the value of another:
-𝕧 := {-1, 0, 1}
-𝕒 := ⌈(𝖇 + (𝖜 * 𝕒)) = ⌈ 𝖇+𝖜*𝕒
-𝕧 := ⌋(𝕒) = ⌋𝕒
+𝕧 ≜ {-1, 0, 1}
+𝕒 ≜ ⌈(𝖇 + (𝖜 * 𝕒)) = ⌈ 𝖇+𝖜*𝕒
+𝕧 ≜ ⌋(𝕒) = ⌋𝕒
 # Notice that:
 𝕒 = ⌈(𝕧) = {⌈(-1), ⌈(0), ⌈(1)}
 ⌈(0) = ⌈0 = ½
