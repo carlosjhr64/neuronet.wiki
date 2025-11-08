@@ -82,9 +82,9 @@ in it's expression.
 ## Squash
 ```korekto
 # Please let:
-⌉(𝑥) := Math.exp(𝑥)
+⌉(𝑥) ≜ Math.exp(𝑥)
 # Define the squash function:
-⌈(𝑥) := 1 / (1 + Math.exp(-𝑥))
+⌈(𝑥) ≜ 1 / (1 + Math.exp(-𝑥))
 ⌈(𝑥) = 1 / (1 + ⌉(-𝑥))
 ⌈𝑥 = 1 / 1+⌉-𝑥
    = ⌉𝑥 / ⌉𝑥+1
