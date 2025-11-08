@@ -27,7 +27,7 @@ The product, `*`, may be implied:
 * `(𝑎+𝑏)*(𝑐+𝑑) = 𝑎+𝑏 𝑐+𝑑`
 * `𝑥² = 𝑥𝑥 = 𝑥*𝑥`
 
-Definitions are set by `≝` and consequent equivalences by `=`.
+Definitions are set by `≜` and consequent equivalences by `=`.
 
 I may use Einstein notation.
 And once indices are shown, they may be dropped:
