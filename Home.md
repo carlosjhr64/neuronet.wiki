@@ -55,7 +55,7 @@ and
 Consider a value in a collection of `𝒂` in level h dependent on values in
 collection of `𝒂` in level i:
 
-* `𝒂ₕ := ⌈(𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ))`
+* `𝒂ₕ ≜ ⌈(𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ))`
 
 The index `ₕ` enumerates values of `𝒂` in level h, whereas `ᵢ` enumerates
 values of `𝒂` in level i.  The levels are labeled alphabetically:
