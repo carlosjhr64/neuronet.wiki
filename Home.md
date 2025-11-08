@@ -6,33 +6,33 @@ Please allow the terse notation as the algebra gets gnarly.
 ## Syntax
 
 Operator precedence is as in
-[ruby](https://ruby-doc.org/core-2.6.2/doc/syntax/precedence_rdoc.html):
+[ruby](https://ruby-doc.org/3.4.1/syntax/precedence_rdoc.html):
 
 * Unary right binding operators
-* *, /
-* +, -
-* =
+* `*`, `/`
+* `+`, `-`
+* `=`
 
 But I add spacing to create groups:
 
-* 𝑎 + 𝑏/𝑐 + 𝑑 = 𝑎 + (𝑏/𝑐) + 𝑑
-* 𝑎+𝑏 / 𝑐+𝑑 = (𝑎+𝑏) / (𝑐+𝑑)
+* `𝑎 + 𝑏/𝑐 + 𝑑 = 𝑎 + (𝑏/𝑐) + 𝑑`
+* `𝑎+𝑏 / 𝑐+𝑑 = (𝑎+𝑏) / (𝑐+𝑑)`
 
 The above spacing rule reduces the amount of symbols needed to show structure
 and makes the algebra less cluttered.
 
 The product, `*`, may be implied:
 
-* 𝑎*𝑏 = 𝑎 𝑏 = 𝑎𝑏
-* (𝑎+𝑏)*(𝑐+𝑑) = 𝑎+𝑏 𝑐+𝑑
-* 𝑥² = 𝑥𝑥 = 𝑥*𝑥
+* `𝑎*𝑏 = 𝑎 𝑏 = 𝑎𝑏`
+* `(𝑎+𝑏)*(𝑐+𝑑) = 𝑎+𝑏 𝑐+𝑑`
+* `𝑥² = 𝑥𝑥 = 𝑥*𝑥`
 
 Definitions are set by `:=` and consequent equivalences by `=`.
 
 I may use Einstein notation.
 And once indices are shown, they may be dropped:
 
-* ∑ₙ(𝑾ₙ*𝒂ₙ) = 𝑾ⁿ𝒂ₙ = 𝑾𝒂
+* `∑ₙ(𝑾ₙ*𝒂ₙ) = 𝑾ⁿ𝒂ₙ = 𝑾𝒂`
 
 Be aware of these rules.
 
