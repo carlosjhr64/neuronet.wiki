@@ -236,13 +236,15 @@ in it's expression.
 𝜀 = 𝒆ₕ / 𝝁ₕ
 𝜀 = 𝒆/𝝁
 𝒆 = 𝜀𝝁
-𝒆ₕ = 𝜀 * 𝝁ₕ
+# Perceptron error: #
+𝒆ₕ = 𝜀 * 𝝁ₕ         #
+#####################
 # As an estimate, set 𝒂~½ and the length of ∑ᵢ at 𝑁:
 𝜀 ~ 𝒆 / (1 + ½𝑁)
 # Or very roughly:
 𝜀 ~ 2𝒆/𝑁
 # Activation error
-𝒂ₕ + 𝜹ₕ = ⌈(𝒗ₕ + 𝒆ₕ)
+𝒂ₕ + 𝜹ₕ ≜ ⌈(𝒗ₕ + 𝒆ₕ)
 𝒂+𝜹 = ⌈ 𝒗+𝒆
     ~ ⌈𝒗 + 𝒆𝓓𝒗⌈𝒗
     ~ ⌈𝒗 + 𝒆𝓑⌈𝒗
