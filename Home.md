@@ -1,4 +1,4 @@
-# Neuronet wiki
+# Neuronet [wiki](https://github.com/carlosjhr64/neuronet/wiki)
 
 Here's a quick review of the math.
 Please allow the terse notation as the algebra gets gnarly.
@@ -206,10 +206,10 @@ in it's expression.
 ## Propagation of errors level 1(Perceptron)
 ```korekto
 # Value is the unsquashed activation:
-𝒗ₕ := ⌋(𝒂ₕ)
+𝒗ₕ ≜ ⌋(𝒂ₕ)
 𝒗 = ⌋𝒂
 # Error in output value from errors in bias and weights:
-𝒗ₕ + 𝒆ₕ := (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * 𝒂ᵢ)
+𝒗ₕ + 𝒆ₕ ≜ (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * 𝒂ᵢ)
 𝒗+𝒆 = 𝒃+𝜺 + (𝑾+𝜺')𝒂'
 𝒆 = 𝒃+𝜺 + (𝑾+𝜺')𝒂'- 𝒗
 𝒆 = 𝒃 + 𝜺 + 𝑾𝒂' + 𝜺'𝒂' - 𝒗
@@ -225,12 +225,13 @@ in it's expression.
    = 𝜀 + 𝜀∑𝒂ᵢ
    = 𝜀(1 + ∑𝒂ᵢ)
 𝒆ₕ = 𝜀 * (1 + ∑ᵢ(𝒂ᵢ))
-# *** Equipartitioned error level one ***
+# Equipartitioned error level one
 # Solve for 𝜀:
 𝜀 = 𝒆ₕ / 1+∑𝒂ᵢ
 𝜀 = 𝒆ₕ / (1 + ∑ᵢ(𝒂ᵢ))
-# Mu
-𝝁ₕ := 1 + ∑ᵢ(𝒂ᵢ)
+### Mju: ########
+𝝁ₕ ≜ 1 + ∑ᵢ(𝒂ᵢ) #
+#################
 𝝁 = 1+∑𝒂'
 𝜀 = 𝒆ₕ / 𝝁ₕ
 𝜀 = 𝒆/𝝁
