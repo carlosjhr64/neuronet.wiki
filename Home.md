@@ -259,7 +259,9 @@ in it's expression.
 𝜹 ~ 𝜀𝝁(1-𝒂)𝒂
   ~ 𝜀𝝁𝓑𝒂
 𝜹ₕ ~ 𝜀 * 𝝁ₕ * 𝓑(𝒂ₕ)
-   ~ 𝜀 * 𝝁ₕ * (1 - 𝒂ₕ) * 𝒂ₕ
+### Activation error ########
+𝜹ₕ ~ 𝜀 * 𝝁ₕ * (1 - 𝒂ₕ) * 𝒂ₕ #
+#############################
 ```
 ## Vanishing small errors
 ```korekto
