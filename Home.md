@@ -308,21 +308,23 @@ in it's expression.
   ~ 𝜀𝝁 + 𝜀𝑾 𝓑𝒂'𝝁' + 𝑾 𝓑𝒂'𝑾'𝜹" # reorder
   ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁') + 𝑾 𝓑𝒂'𝑾'𝜹"
 # Introduce 𝜧 :
-𝜧ₕⁱ𝝁ᵢ := ∑ᵢ 𝑾ₕᵢ𝓑𝒂ᵢ𝝁ᵢ
+𝜧ₕⁱ𝝁ᵢ ≜ ∑ᵢ 𝑾ₕᵢ𝓑𝒂ᵢ𝝁ᵢ
 𝜧 𝝁' = 𝑾 𝓑𝒂'𝝁'
 # Substitute in 𝜧 :
 𝒆 ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁') + 𝑾 𝓑𝒂'𝑾'𝜹"
   ~ 𝜀(𝝁 + 𝜧 𝝁') + 𝜧 𝑾'𝜹"
 # *** Equipartitioned error level two ***
-# For level two, 𝜹"=0
-𝒆 ~ 𝜀(𝝁 + 𝜧 𝝁')
-𝒆ₕ ~ 𝜀 * (𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ)
+# For level two, 𝜹"=0 (it's the input layer!)
+## MLP(3 layer) error #
+𝒆 ~ 𝜀(𝝁 + 𝜧 𝝁')       #
+𝒆ₕ ~ 𝜀 * (𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ) #
+#######################
 # Solve for 𝜀:
 𝜀 ~ 𝒆 / (𝝁 + 𝜧 𝝁')
 𝜀ₕ ~ 𝒆ₕ / (𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ)
 # Notice that:
 0 < 𝒂 < 1
-0 < 𝓑𝒂=(1-𝒂)𝒂 < 0.25 = ¼
+0 < 𝓑𝒂=(1-𝒂)𝒂 < (0.25 = ¼)
 # So there's an upper bound for 𝒆:
 𝒆 ~ 𝜀(𝝁 + 𝜧 𝝁')
   ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁')
@@ -334,13 +336,13 @@ in it's expression.
 # Let this be like a random walk of 𝑁 steps.
 # Then ∑𝑾 ~ √𝑁:
 |𝒆| <~ |𝜀(𝔪 + ¼𝔪 √𝑁)|
-    <~ |𝜀(½𝑁 + ¼*½𝑁*√𝑁)|
-    <~ 𝑁|𝜀(½ + ¼*½√𝑁)|
-|𝒆| <~ 𝑁√(𝑁)|𝜀|/8
-# If you don't believe the random walk and are pessimistic, you might prefer
-# using 𝑁²:
-𝒆 <~ 𝜀𝑁√𝑁/8 < 𝜀𝑁²/8
-𝜀 ~> 8𝒆 / 𝑁√𝑁 > 8𝒆/𝑁²
+|𝒆| <~ |𝜀| 𝔪(1 + ¼ √𝑁)
+|𝒆| <~ |𝜀| ¼ 𝔪 √𝑁  # 𝑁 is large
+|𝒆| <~ |𝜀| ¼ ½𝑁 √𝑁 
+|𝒆| <~ |𝜀| 𝑁 √𝑁/8
+# If you don't believe the random walk and are pessimistic,
+# you might prefer using 𝑁²:
+|𝒆| <~ |𝜀| 𝑁²/8
 ```
 ## Explicit propagation of errors level 2
 ```korekto
