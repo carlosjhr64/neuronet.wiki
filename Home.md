@@ -278,7 +278,7 @@ in it's expression.
 ```korekto
 # The error 𝒆ₕ in a percetron was derived from:
 𝒗ₕ + 𝒆ₕ ≜ (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * 𝒂ᵢ)
-# For the next level correction in a multilayer perceptron, add 𝜹:
+# For the next level correction in a multilayer perceptron(MLP), add 𝜹:
 𝒗ₕ + 𝒆ₕ ≜ (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * (𝒂ᵢ + 𝜹ᵢ))
 𝒗+𝒆 = 𝒃+𝜺 + (𝑾+𝜺')(𝒂'+𝜹')
     = 𝒃 + 𝜀 + 𝑾𝒂' + 𝑾𝜹' + 𝜺'𝒂' + 𝜺'𝜹'
@@ -288,7 +288,9 @@ in it's expression.
 𝒆 ~ 𝑾𝜹' + 𝜀 + 𝜺'𝒂'
 𝒆 ~ 𝑾𝜹' + 𝜀(1+∑𝒂')
 𝒆 ~ 𝑾𝜹' + 𝜀𝝁
-𝒆 ~ 𝜀𝝁 + 𝑾𝜹' # Same as level one with an extra +𝑾𝜹'
+# MLP error(𝜹)#
+𝒆 ~ 𝜀𝝁 + 𝑾𝜹'  # Same as level one with an extra +𝑾𝜹'
+###############
 # Recall 𝜹 ~ 𝒆𝓑𝒂:
 𝒂+𝜹 = ⌈ 𝒗+𝒆
     ~ 𝒂 + 𝒆𝓑𝒂
@@ -296,7 +298,9 @@ in it's expression.
 # Substitute out 𝜹':
 𝒆 ~ 𝜀𝝁 + 𝑾𝜹'
   ~ 𝜀𝝁 + 𝑾 𝒆'𝓑𝒂'
-  ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝒆'
+# MLP error, recursive # strictly speaking, recursive delagation
+𝒆 ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝒆'       # See Neuronet::NeuronStats#nju
+########################
 # Substitute out 𝒆':
 𝒆 ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝒆'
   ~ 𝜀𝝁 + 𝑾 𝓑𝒂'(𝜀𝝁' + 𝑾'𝜹")
