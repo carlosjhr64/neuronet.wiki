@@ -298,7 +298,7 @@ in it's expression.
 # Substitute out 𝜹':
 𝒆 ~ 𝜀𝝁 + 𝑾𝜹'
   ~ 𝜀𝝁 + 𝑾 𝒆'𝓑𝒂'
-# MLP error, recursive # strictly speaking, recursive delagation
+# MLP error, recursive # strictly speaking, recursive delegation
 𝒆 ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝒆'       # See Neuronet::NeuronStats#nju
 ########################
 # Substitute out 𝒆':
@@ -313,7 +313,7 @@ in it's expression.
 # Substitute in 𝜧 :
 𝒆 ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁') + 𝑾 𝓑𝒂'𝑾'𝜹"
   ~ 𝜀(𝝁 + 𝜧 𝝁') + 𝜧 𝑾'𝜹"
-# *** Equipartitioned error level two ***
+# Equipartitioned error level two
 # For level two, 𝜹"=0 (it's the input layer!)
 ## MLP(3 layer) error #
 𝒆 ~ 𝜀(𝝁 + 𝜧 𝝁')       #
