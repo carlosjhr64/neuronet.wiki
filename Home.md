@@ -89,7 +89,7 @@ in it's expression.
 ⌈𝑥 = 1 / 1+⌉-𝑥
    = ⌉𝑥 / ⌉𝑥+1
 ⌈𝑥 = ⌉𝑥 / 1+⌉𝑥
-⌈(𝑥) = ⌉(𝑥) / (1 + ⌉(𝑥)) # Alternate definition of squash
+⌈(𝑥) = ⌉(𝑥) / (1 + ⌉(𝑥))     # Alternate definition of squash
 # Equivalence 1-⌈𝑥 = ⌈-𝑥
 1 - ⌈(𝑥) = 1 - (⌉(𝑥) / (1 + ⌉(𝑥)))
 1-⌈𝑥 = 1 - ⌉𝑥 / 1+⌉𝑥
@@ -134,9 +134,9 @@ in it's expression.
 # Show that unsquash is the inverse of squash:
 ⌋(⌈(𝑥)) = ⌋(⌈(𝑥))
 ⌋⌈𝑥 = ⌋ ⌈𝑥
-    = ⌊ ⌈𝑥/(1-⌈𝑥)  # by definition of unsquash, it's the log of...
+    = ⌊ ⌈𝑥/(1-⌈𝑥)            # by definition of unsquash, it's the log of...
     = ⌊⌈𝑥 - ⌊ 1-⌈𝑥
-    = ⌊ ⌉𝑥/(⌉𝑥+1) - ⌊ 1-⌈𝑥  # by alternate definition of squash.
+    = ⌊ ⌉𝑥/(⌉𝑥+1) - ⌊ 1-⌈𝑥   # by alternate definition of squash.
     = ⌊⌉𝑥 - ⌊ ⌉𝑥+1 - ⌊ 1-⌈𝑥
     = 𝑥 - ⌊ ⌉𝑥+1 - ⌊ 1-⌈𝑥
     = 𝑥 - ⌊ ⌉𝑥+1 - ⌊ 1-⌉𝑥/(⌉𝑥+1)
@@ -201,7 +201,7 @@ in it's expression.
 1 = 𝖜⌈1 - ½𝖜
 1 = 𝖜(⌈1 - ½)
 𝖜 = 1 / (⌈1 - ½)
-𝖜 = 1 / (⌈(1) - ½) # OK
+𝖜 = 1 / (⌈(1) - ½)           # OK
 ```
 ## Propagation of errors level 1(Perceptron)
 ```korekto
@@ -229,16 +229,16 @@ in it's expression.
 # Solve for 𝜀:
 𝜀 = 𝒆ₕ / 1+∑𝒂ᵢ
 𝜀 = 𝒆ₕ / (1 + ∑ᵢ(𝒂ᵢ))
-### Mju: ########
-𝝁ₕ ≜ 1 + ∑ᵢ(𝒂ᵢ) #
-#################
+### Mju: ######
+𝝁ₕ ≜ 1 + ∑ᵢ(𝒂ᵢ)
+###############
 𝝁 = 1+∑𝒂'
 𝜀 = 𝒆ₕ / 𝝁ₕ
 𝜀 = 𝒆/𝝁
 𝒆 = 𝜀𝝁
-# Perceptron error: #
-𝒆ₕ = 𝜀 * 𝝁ₕ         #
-#####################
+# Perceptron error:
+𝒆ₕ = 𝜀 * 𝝁ₕ
+###########
 # As an estimate, set 𝒂~½ and the length of ∑ᵢ at 𝑁:
 𝜀 ~ 𝒆 / (1 + ½𝑁)
 # Or very roughly:
@@ -259,9 +259,9 @@ in it's expression.
 𝜹 ~ 𝜀𝝁(1-𝒂)𝒂
   ~ 𝜀𝝁𝓑𝒂
 𝜹ₕ ~ 𝜀 * 𝝁ₕ * 𝓑(𝒂ₕ)
-### Activation error ########
-𝜹ₕ ~ 𝜀 * 𝝁ₕ * (1 - 𝒂ₕ) * 𝒂ₕ #
-#############################
+### Activation error ######
+𝜹ₕ ~ 𝜀 * 𝝁ₕ * (1 - 𝒂ₕ) * 𝒂ₕ
+###########################
 ```
 ## Vanishing small errors
 ```korekto
@@ -282,15 +282,15 @@ in it's expression.
 𝒗ₕ + 𝒆ₕ ≜ (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * (𝒂ᵢ + 𝜹ᵢ))
 𝒗+𝒆 = 𝒃+𝜺 + (𝑾+𝜺')(𝒂'+𝜹')
     = 𝒃 + 𝜀 + 𝑾𝒂' + 𝑾𝜹' + 𝜺'𝒂' + 𝜺'𝜹'
-    ~ 𝒃 + 𝜀 + 𝑾𝒂' + 𝑾𝜹' + 𝜺'𝒂' # 𝜀𝜹 vanishes
+    ~ 𝒃 + 𝜀 + 𝑾𝒂' + 𝑾𝜹' + 𝜺'𝒂'         # 𝜀𝜹 vanishes
     ~ 𝒃 + 𝑾𝒂' + 𝑾𝜹' + 𝜀 + 𝜺'𝒂'
     ~ 𝒗 + 𝑾𝜹' + 𝜀 + 𝜺'𝒂'
 𝒆 ~ 𝑾𝜹' + 𝜀 + 𝜺'𝒂'
 𝒆 ~ 𝑾𝜹' + 𝜀(1+∑𝒂')
 𝒆 ~ 𝑾𝜹' + 𝜀𝝁
-# MLP error(𝜹)#
-𝒆 ~ 𝜀𝝁 + 𝑾𝜹'  # Same as level one with an extra +𝑾𝜹'
-###############
+# MLP error(𝜹)
+𝒆 ~ 𝜀𝝁 + 𝑾𝜹'       # Same as level one with an extra +𝑾𝜹'
+############
 # Recall 𝜹 ~ 𝒆𝓑𝒂:
 𝒂+𝜹 = ⌈ 𝒗+𝒆
     ~ 𝒂 + 𝒆𝓑𝒂
@@ -298,14 +298,14 @@ in it's expression.
 # Substitute out 𝜹':
 𝒆 ~ 𝜀𝝁 + 𝑾𝜹'
   ~ 𝜀𝝁 + 𝑾 𝒆'𝓑𝒂'
-# MLP error, recursive # strictly speaking, recursive delegation
-𝒆 ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝒆'       # See Neuronet::NeuronStats#nju
-########################
+# MLP error, recursive... Strictly speaking, recursive delegation
+𝒆 ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝒆'   # See Neuronet::NeuronStats#nju
+################
 # Substitute out 𝒆':
 𝒆 ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝒆'
   ~ 𝜀𝝁 + 𝑾 𝓑𝒂'(𝜀𝝁' + 𝑾'𝜹")
   ~ 𝜀𝝁 + 𝑾 𝓑𝒂'𝜀𝝁' + 𝑾 𝓑𝒂'𝑾'𝜹"
-  ~ 𝜀𝝁 + 𝜀𝑾 𝓑𝒂'𝝁' + 𝑾 𝓑𝒂'𝑾'𝜹" # reorder
+  ~ 𝜀𝝁 + 𝜀𝑾 𝓑𝒂'𝝁' + 𝑾 𝓑𝒂'𝑾'𝜹"          # reorder
   ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁') + 𝑾 𝓑𝒂'𝑾'𝜹"
 # Introduce 𝜧 :
 𝜧ₕⁱ𝝁ᵢ ≜ ∑ᵢ 𝑾ₕᵢ𝓑𝒂ᵢ𝝁ᵢ
@@ -315,10 +315,10 @@ in it's expression.
   ~ 𝜀(𝝁 + 𝜧 𝝁') + 𝜧 𝑾'𝜹"
 # Equipartitioned error level two
 # For level two, 𝜹"=0 (it's the input layer!)
-## MLP(3 layer) error #
-𝒆 ~ 𝜀(𝝁 + 𝜧 𝝁')       #
-𝒆ₕ ~ 𝜀 * (𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ) #
-#######################
+## MLP(3 layer) error
+𝒆 ~ 𝜀(𝝁 + 𝜧 𝝁')
+𝒆ₕ ~ 𝜀 * (𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ)
+#####################
 # Solve for 𝜀:
 𝜀 ~ 𝒆 / (𝝁 + 𝜧 𝝁')
 𝜀ₕ ~ 𝒆ₕ / (𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ)
@@ -337,7 +337,7 @@ in it's expression.
 # Then ∑𝑾 ~ √𝑁:
 |𝒆| <~ |𝜀(𝔪 + ¼𝔪 √𝑁)|
 |𝒆| <~ |𝜀| 𝔪(1 + ¼ √𝑁)
-|𝒆| <~ |𝜀| ¼ 𝔪 √𝑁  # 𝑁 is large
+|𝒆| <~ |𝜀| ¼ 𝔪 √𝑁            # 𝑁 is large
 |𝒆| <~ |𝜀| ¼ ½𝑁 √𝑁 
 |𝒆| <~ |𝜀| 𝑁 √𝑁/8
 # If you don't believe the random walk and are pessimistic,
@@ -359,7 +359,7 @@ in it's expression.
         = ⌈(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜀 + 𝜀∑𝒂ⱼ + 𝑾ᵢʲ𝜹ⱼ)       # All 𝜺 are the same 𝜀
         = ⌈(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜀(1 + ∑𝒂ⱼ) + 𝑾ᵢʲ𝜹ⱼ)
         = ⌈(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ)            # 𝝁ᵢ=1+∑𝒂ⱼ as 𝝁=1+∑𝒂'
-        ~ 𝒂ᵢ + (𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ) 𝓑𝒂ᵢ # ⌈(𝒗+𝒆) ~ 𝒂 + 𝒆𝓑𝒂
+        ~ 𝒂ᵢ + (𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ) 𝓑𝒂ᵢ                 # ⌈(𝒗+𝒆) ~ 𝒂 + 𝒆𝓑𝒂
         ~ 𝒂ᵢ + (𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ)(1-𝒂ᵢ)𝒂ᵢ
 𝒂ᵢ + 𝜹ᵢ ~ 𝒂ᵢ + (𝜀𝝁ᵢ + ∑ⱼ(𝑾ᵢⱼ * 𝜹ⱼ)) * (1 - 𝒂ᵢ) * 𝒂ᵢ
 # Solve for 𝜹ᵢ:
@@ -372,16 +372,16 @@ in it's expression.
         ~ (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * (𝒂ᵢ + 𝜀𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ))
         ~ 𝒃ₕ + 𝜺ₕ + 𝑾ₕⁱ(𝒂ᵢ + 𝜀𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ) + 𝜺ⁱ(𝒂ᵢ + 𝜀𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ)
         ~ 𝒃ₕ + 𝜺ₕ + 𝑾ₕⁱ𝒂ᵢ + 𝜀𝑾ₕⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ + 𝜺ⁱ𝒂ᵢ + 𝜺ⁱ𝜀𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ
-        ~ 𝒃ₕ + 𝜺ₕ + 𝑾ₕⁱ𝒂ᵢ + 𝜀𝑾ₕⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ + 𝜺ⁱ𝒂ᵢ# 𝜺ⁱ𝜀 vanishes
-        ~ 𝒃ₕ + 𝑾ₕⁱ𝒂ᵢ + 𝜀𝑾ₕⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ + 𝜺ₕ + 𝜺ⁱ𝒂ᵢ# reordered terms
+        ~ 𝒃ₕ + 𝜺ₕ + 𝑾ₕⁱ𝒂ᵢ + 𝜀𝑾ₕⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ + 𝜺ⁱ𝒂ᵢ          # 𝜺ⁱ𝜀 vanishes
+        ~ 𝒃ₕ + 𝑾ₕⁱ𝒂ᵢ + 𝜀𝑾ₕⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ + 𝜺ₕ + 𝜺ⁱ𝒂ᵢ          # reordered terms
         ~ 𝒗ₕ + 𝜀𝑾ₕⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ + 𝜺ₕ + 𝜺ⁱ𝒂ᵢ
         ~ 𝒗ₕ + 𝜀𝑾ₕⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ + 𝜀(1+∑𝒂ᵢ)
         ~ 𝒗ₕ + 𝜀(1+∑𝒂ᵢ) + 𝜀𝑾ₕⁱ𝝁ᵢ(1-𝒂ᵢ)𝒂ᵢ         # reordered
-        ~ 𝒗ₕ + 𝜀𝝁ₕ + 𝜀𝜧ₕⁱ𝝁ᵢ # 𝜧 = 𝑾𝓑𝒂'
+        ~ 𝒗ₕ + 𝜀𝝁ₕ + 𝜀𝜧ₕⁱ𝝁ᵢ                      # 𝜧 = 𝑾𝓑𝒂'
 𝒗ₕ + 𝒆ₕ ~ 𝒗ₕ + 𝜀(𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ)
 𝒆ₕ ~ 𝜀(𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ)
 𝜀 ~ 𝒆ₕ / (𝝁ₕ + 𝜧ₕⁱ𝝁ᵢ)
-𝜀 ~ 𝒆 / (𝝁 + 𝜧 𝝁') # OK!
+𝜀 ~ 𝒆 / (𝝁 + 𝜧 𝝁')           # OK!
 ```
 ## Explicit propagation of errors level 3
 ```korekto
