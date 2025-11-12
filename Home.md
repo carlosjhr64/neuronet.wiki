@@ -460,16 +460,17 @@ in it's expression.
 |∑𝑾| ~ √𝑁 # random walk
 |𝜧| ~ |𝑾||𝓑𝒂|
     ~ ¼√𝑁
-|𝒆| ~ |𝜀|(|𝝁| + |𝜧 𝝁'| + |𝜧 𝜧'𝝁"| + |𝜧 𝜧'𝜧"𝝁"'| + ...)
-    ~ |𝜀|(𝔪 + |𝜧 |𝔪 + |𝜧 𝜧'|𝔪 + |𝜧 𝜧'𝜧"'|𝔪 + ...)
-    ~ |𝜀|𝔪(1 + |𝜧| + |𝜧|² + |𝜧|³ + ...)
+|𝒆| ~ |𝜀|(|𝝁 + 𝜧 𝝁' + 𝜧 𝜧'𝝁" + 𝜧 𝜧'𝜧"𝝁"' + ...|)
+    ~ |𝜀|(𝔪 + ¼√𝑁*𝔪' + ¼√𝑁*¼√𝑁'*𝔪" + ...)
+# See Neuronet::NetworkStats#expected_nju:
+𝛎 ≜ |𝒆|/|𝜀|
+𝛎 = 𝔪 + ¼√𝑁*𝔪' + ¼√𝑁*¼√𝑁'*𝔪" + ...
 # Consider very large 𝑁 on each level in an 𝑛+2 layer network:
 |𝒆| ~ |𝜀|½𝑁(¼√𝑁)ⁿ
 # For a 3 layer network(input, middle, and output layers), 𝑛=1:
 |𝒆| ~ |𝜀|𝔪(1 + |𝜧|)
     ~ |𝜀|𝑁√𝑁 / 8 # 𝑁>>1, large 𝑁
 |𝜀| ~ 8|𝒆| / 𝑁√𝑁 # 𝑁>>1
-# See Neuronet::NetworkStats#expected_nju
 ```
 ## Legacy
 ```korekto
