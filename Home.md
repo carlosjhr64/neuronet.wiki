@@ -463,8 +463,8 @@ in it's expression.
 |𝒆| ~ |𝜀|(|𝝁 + 𝜧 𝝁' + 𝜧 𝜧'𝝁" + 𝜧 𝜧'𝜧"𝝁"' + ...|)
     ~ |𝜀|(𝔪 + ¼√𝑁*𝔪' + ¼√𝑁*¼√𝑁'*𝔪" + ...)
 # See Neuronet::NetworkStats#expected_nju:
-𝜈 ≜ |𝒆|/|𝜀|
-𝜈 = 𝔪 + ¼√𝑁*𝔪' + ¼√𝑁*¼√𝑁'*𝔪" + ...
+|𝝂| ≜ |𝒆|/|𝜀|
+|𝝂| = 𝔪 + ¼√𝑁*𝔪' + ¼√𝑁*¼√𝑁'*𝔪" + ...
 # Consider very large 𝑁 on each level in an 𝑛+2 layer network:
 |𝒆| ~ |𝜀|½𝑁(¼√𝑁)ⁿ
 # For a 3 layer network(input, middle, and output layers), 𝑛=1:
