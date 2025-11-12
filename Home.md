@@ -232,7 +232,7 @@ in it's expression.
 ### Mju: ######
 𝝁ₕ ≜ 1 + ∑ᵢ(𝒂ᵢ)
 ###############
-𝝁 = 1+∑𝒂'
+𝝁 = 1+𝟭𝒂'
 𝜀 = 𝒆ₕ / 𝝁ₕ
 𝜀 = 𝒆/𝝁
 𝒆 = 𝜀𝝁
@@ -286,7 +286,7 @@ in it's expression.
     ~ 𝒃 + 𝑾𝒂' + 𝑾𝜹' + 𝜀 + 𝜺'𝒂'
     ~ 𝒗 + 𝑾𝜹' + 𝜀 + 𝜺'𝒂'
 𝒆 ~ 𝑾𝜹' + 𝜀 + 𝜺'𝒂'
-𝒆 ~ 𝑾𝜹' + 𝜀(1+∑𝒂')
+𝒆 ~ 𝑾𝜹' + 𝜀(1+𝟭𝒂')
 𝒆 ~ 𝑾𝜹' + 𝜀𝝁
 # MLP error(𝜹)
 𝒆 ~ 𝜀𝝁 + 𝑾𝜹'       # Same as level one with an extra +𝑾𝜹'
@@ -330,7 +330,7 @@ in it's expression.
   ~ 𝜀(𝝁 + 𝑾 𝓑𝒂'𝝁')
 |𝒆| < |𝜀(𝝁 + ¼𝑾 𝝁')|
 # Assume 𝒂 is somewhat random about 0.5=½ in a level of size large 𝑁:
-𝝁 = 1+∑𝒂'  ⇒  𝔪 ~ 1+½𝑁 ~ ½𝑁
+𝝁 = 1+𝟭𝒂'  ⇒  𝔪 ~ 1+½𝑁 ~ ½𝑁
 |𝒆| <~ |𝜀(𝔪 + ¼𝔪 ∑𝑾)|
 # Consider the case when weights are random plus or minus one.
 # Let this be like a random walk of 𝑁 steps.
@@ -358,7 +358,7 @@ in it's expression.
         = ⌈(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜺ᵢ + 𝜺ʲ𝒂ⱼ + 𝑾ᵢʲ𝜹ⱼ)
         = ⌈(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜀 + 𝜀∑𝒂ⱼ + 𝑾ᵢʲ𝜹ⱼ)       # All 𝜺 are the same 𝜀
         = ⌈(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜀(1 + ∑𝒂ⱼ) + 𝑾ᵢʲ𝜹ⱼ)
-        = ⌈(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ)            # 𝝁ᵢ=1+∑𝒂ⱼ as 𝝁=1+∑𝒂'
+        = ⌈(𝒃ᵢ + 𝑾ᵢʲ𝒂ⱼ + 𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ)            # 𝝁ᵢ=1+∑𝒂ⱼ as 𝝁=1+𝟭𝒂'
         ~ 𝒂ᵢ + (𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ) 𝓑𝒂ᵢ                 # ⌈(𝒗+𝒆) ~ 𝒂 + 𝒆𝓑𝒂
         ~ 𝒂ᵢ + (𝜀𝝁ᵢ + 𝑾ᵢʲ𝜹ⱼ)(1-𝒂ᵢ)𝒂ᵢ
 𝒂ᵢ + 𝜹ᵢ ~ 𝒂ᵢ + (𝜀𝝁ᵢ + ∑ⱼ(𝑾ᵢⱼ * 𝜹ⱼ)) * (1 - 𝒂ᵢ) * 𝒂ᵢ
@@ -473,8 +473,9 @@ in it's expression.
 ```
 ## Legacy
 ```korekto
-# In trying to find the recursion pattern, I came across several interesting
-# expressions.  I define them all here, including the ones actually used above:
+# In trying to find the recursion pattern,
+# I came across several interesting expressions.
+# I define them all here, including the ones actually used above:
 𝓑𝒂 ≜ 𝒂(1-𝒂)
 𝒂 ≜ ⌈𝒗
 𝒗 ≜ 𝒃 + 𝑾 𝒂'
@@ -482,7 +483,7 @@ in it's expression.
 𝒂+𝜹 ≜ ⌈(𝒗+𝒆)
 𝒗 = ⌋𝒂
 𝒗+𝒆 ≜ 𝒃+𝜺 + (𝑾+𝜺)(𝒂'+𝜹')
-𝝁 ≜ 1+∑𝒂'
+𝝁 ≜ 1+𝟭𝒂'
 𝜧 𝝁' ≜ 𝑾 𝓑𝒂'𝝁'
 # Legacy:
 𝝀 ≜ 𝓑𝒂 𝝁
