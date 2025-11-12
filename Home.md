@@ -456,7 +456,7 @@ in it's expression.
 |𝒂| ~ ½
 |𝝁| ~ 1+∑|𝒂'|
     ~ 1+∑½
-    ~ 1+½𝑁 := 𝔪
+    ~ 1+½𝑁 ≜ 𝔪
 |∑𝑾| ~ √𝑁 # random walk
 |𝜧| ~ |𝑾||𝓑𝒂|
     ~ ¼√𝑁
@@ -469,22 +469,23 @@ in it's expression.
 |𝒆| ~ |𝜀|𝔪(1 + |𝜧|)
     ~ |𝜀|𝑁√𝑁 / 8 # 𝑁>>1, large 𝑁
 |𝜀| ~ 8|𝒆| / 𝑁√𝑁 # 𝑁>>1
+# See Neuronet::NetworkStats#expected_nju
 ```
 ## Legacy
 ```korekto
 # In trying to find the recursion pattern, I came across several interesting
 # expressions.  I define them all here, including the ones actually used above:
-𝓑𝒂 := 𝒂(1-𝒂)
-𝒂 := ⌈𝒗
-𝒗 := 𝒃 + 𝑾 𝒂'
+𝓑𝒂 ≜ 𝒂(1-𝒂)
+𝒂 ≜ ⌈𝒗
+𝒗 ≜ 𝒃 + 𝑾 𝒂'
 𝒂 = ⌈ 𝒃+𝑾𝒂'
-𝒂+𝜹 := ⌈(𝒗+𝒆)
+𝒂+𝜹 ≜ ⌈(𝒗+𝒆)
 𝒗 = ⌋𝒂
-𝒗+𝒆 := 𝒃+𝜺 + (𝑾+𝜺)(𝒂'+𝜹')
-𝝁 := 1+∑𝒂'
-𝜧 𝝁' := 𝑾 𝓑𝒂'𝝁'
+𝒗+𝒆 ≜ 𝒃+𝜺 + (𝑾+𝜺)(𝒂'+𝜹')
+𝝁 ≜ 1+∑𝒂'
+𝜧 𝝁' ≜ 𝑾 𝓑𝒂'𝝁'
 # Legacy:
-𝝀 := 𝓑𝒂 𝝁
-𝜿 := 𝜧 𝝁' = 𝑾 𝓑𝒂'𝝁' = 𝑾 𝝀'
-𝜾 := 𝜧 𝜿' = 𝜧 𝜧'𝝁"
+𝝀 ≜ 𝓑𝒂 𝝁
+𝜿 ≜ 𝜧 𝝁' = 𝑾 𝓑𝒂'𝝁' = 𝑾 𝝀'
+𝜾 ≜ 𝜧 𝜿' = 𝜧 𝜧'𝝁"
 ```
