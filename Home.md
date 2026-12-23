@@ -77,7 +77,7 @@ the following function is referred to as "binary competition":
 * `𝓑(𝑥) ≜ 𝑥 * (1 - 𝑥)`
 
 This form occurs in the derivative of the squash function, and so I'll use `𝓑`
-in it's expression.
+in its expression.
 
 ## Squash
 ```korekto
@@ -276,7 +276,7 @@ in it's expression.
 ```
 ## Propagation of errors level 2
 ```korekto
-# The error 𝒆ₕ in a percetron was derived from:
+# The error 𝒆ₕ in a perceptron was derived from:
 𝒗ₕ + 𝒆ₕ ≜ (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * 𝒂ᵢ)
 # For the next level correction in a multilayer perceptron(MLP), add 𝜹:
 𝒗ₕ + 𝒆ₕ ≜ (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * (𝒂ᵢ + 𝜹ᵢ))
@@ -347,7 +347,7 @@ in it's expression.
 ## Explicit propagation of errors level 2
 ```korekto
 𝒗ₕ ≜ 𝒃ₕ + ∑ᵢ(𝑾ₕᵢ * 𝒂ᵢ)
-# Ouput Layerₕ, Middle Layerᵢ, Input Layerⱼ
+# Output Layerₕ, Middle Layerᵢ, Input Layerⱼ
 𝒗ₕ + 𝒆ₕ ≜ (𝒃ₕ + 𝜺ₕ) + ∑ᵢ((𝑾ₕᵢ + 𝜺ᵢ) * (𝒂ᵢ + 𝜹ᵢ))
 𝒗ᵢ + 𝒆ᵢ ≜ (𝒃ᵢ + 𝜺ᵢ) + ∑ⱼ((𝑾ᵢⱼ + 𝜺ⱼ) * (𝒂ⱼ + 𝜹ⱼ))
 𝒂ᵢ + 𝜹ᵢ ≜ ⌈(𝒗ᵢ + 𝒆ᵢ)
